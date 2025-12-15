@@ -1,0 +1,55 @@
+{
+  "app": {
+    "signingConfigs": [
+      {
+        "name": "default",
+        "material": {
+          "certpath": "C:/Users/Lenovo/.ohos/config/openharmony/default_initial_test_Pcwvmdo3VQn9F3vcG-zmRgb7KkHAFImjLVmOX8fjJIk=.cer",
+          "storePassword": "0000001BC21CC6B3924BFF841282609DC94415D5CF284AAEC3E17520A72CA3817471B509245FDCF3F2C11B",
+          "keyAlias": "debugKey",
+          "keyPassword": "0000001B6EBA81050FA710947823D61E11978D8397D16482CE264398BFEC7C9952EAB75E97D234EC576D0D",
+          "profile": "C:/Users/Lenovo/.ohos/config/openharmony/default_initial_test_Pcwvmdo3VQn9F3vcG-zmRgb7KkHAFImjLVmOX8fjJIk=.p7b",
+          "signAlg": "SHA256withECDSA",
+          "storeFile": "C:/Users/Lenovo/.ohos/config/openharmony/default_initial_test_Pcwvmdo3VQn9F3vcG-zmRgb7KkHAFImjLVmOX8fjJIk=.p12"
+        }
+      }
+    ],
+    "products": [
+      {
+        "name": "default",
+        "signingConfig": "default",
+        "compileSdkVersion": 12,
+        "compatibleSdkVersion": 12,
+        "runtimeOS": "OpenHarmony",
+        "buildOption": {
+          "strictMode": {
+            "caseSensitiveCheck": true,
+            "useNormalizedOHMUrl": true
+          }
+        }
+      }
+    ],
+    "buildModeSet": [
+      {
+        "name": "debug",
+      },
+      {
+        "name": "release"
+      }
+    ]
+  },
+  "modules": [
+    {
+      "name": "entry",
+      "srcPath": "./entry",
+      "targets": [
+        {
+          "name": "default",
+          "applyToProducts": [
+            "default"
+          ]
+        }
+      ]
+    }
+  ]
+}

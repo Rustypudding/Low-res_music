@@ -1,0 +1,287 @@
+Ôr@Ÿªassertions¤code´customTransformCache¬dependencies¢id¤meta±moduleSideEffects¬originalCode±originalSourcemap«resolvedIds®sourcemapChainµsyntheticNamedExportsµtransformDependencies®transformFiles¨cacheAstÔrAÚ.‡var __decorate = (this && this.__decorate) || function (decorators, target, key, desc) {
+    var c = arguments.length, r = c < 3 ? target : desc === null ? desc = Object.getOwnPropertyDescriptor(target, key) : desc, d;
+    if (typeof Reflect === "object" && typeof Reflect.decorate === "function") r = Reflect.decorate(decorators, target, key, desc);
+    else for (var i = decorators.length - 1; i >= 0; i--) if (d = decorators[i]) r = (c < 3 ? d(r) : c > 3 ? d(target, key, r) : d(target, key)) || r;
+    return c > 3 && r && Object.defineProperty(target, key, r), r;
+};
+if (!("finalizeConstruction" in ViewPU.prototype)) {
+    Reflect.set(ViewPU.prototype, "finalizeConstruction", () => { });
+}
+import { Community } from "./Community";
+import { Find } from "./Find";
+import { Mine } from "./Mine";
+import { Recommend } from "./Recommend";
+// è·³è½¬é¡µé¢å…¥å£å‡½æ•°
+export function LayoutBuilder(parent = null) {
+    {
+        (parent ? parent : this).observeComponentCreation2((elmtId, isInitialRender) => {
+            if (isInitialRender) {
+                let componentCall = new Layout(parent ? parent : this, {}, undefined, elmtId, () => { }, { page: "entry/src/main/ets/pages/Layout.ets", line: 14, col: 3 });
+                ViewV2.create(componentCall);
+                let paramsLambda = () => {
+                    return {};
+                };
+                componentCall.paramsGenerator_ = paramsLambda;
+            }
+            else {
+                (parent ? parent : this).updateStateVarsOfChildByElmtId(elmtId, {});
+            }
+        }, { name: "Layout" });
+    }
+}
+class Layout extends ViewV2 {
+    constructor(parent, params, __localStorage, elmtId = -1, paramsLambda, extraInfo) {
+        super(parent, elmtId, extraInfo);
+        this.currentIndex = 0;
+        this.pathStack = new NavPathStack();
+        this.tabData = [
+            { text: "æ¨è", icon: { "id": 16777235, "type": 20000, params: [], "bundleName": "com.example.initial_test", "moduleName": "entry" } },
+            { text: "å‘ç°", icon: { "id": 16777233, "type": 20000, params: [], "bundleName": "com.example.initial_test", "moduleName": "entry" } },
+            { text: "åŠ¨æ€", icon: { "id": 16777232, "type": 20000, params: [], "bundleName": "com.example.initial_test", "moduleName": "entry" } },
+            { text: "æˆ‘çš„", icon: { "id": 16777234, "type": 20000, params: [], "bundleName": "com.example.initial_test", "moduleName": "entry" } }
+        ];
+        this.finalizeConstruction();
+    }
+    tabBuilder(item, index, parent = null) {
+        this.observeComponentCreation2((elmtId, isInitialRender) => {
+            Column.create({ space: 5 });
+        }, Column);
+        this.observeComponentCreation2((elmtId, isInitialRender) => {
+            Image.create(item.icon);
+            Image.width(24);
+            Image.fillColor(this.currentIndex === index ? '#FF00AA' : '#FFFFFF');
+        }, Image);
+        this.observeComponentCreation2((elmtId, isInitialRender) => {
+            Text.create(item.text);
+            Text.fontSize(14);
+            Text.fontColor(this.currentIndex === index ? '#FF00AA' : '#FFFFFF');
+        }, Text);
+        Text.pop();
+        Column.pop();
+    }
+    initialRender() {
+        this.observeComponentCreation2((elmtId, isInitialRender) => {
+            NavDestination.create(() => {
+                this.observeComponentCreation2((elmtId, isInitialRender) => {
+                    Tabs.create({ barPosition: BarPosition.End });
+                    Tabs.backgroundColor('#003A38');
+                    Tabs.onChange((index) => {
+                        this.currentIndex = index;
+                    });
+                    Tabs.expandSafeArea([SafeAreaType.SYSTEM], [SafeAreaEdge.TOP, SafeAreaEdge.BOTTOM]);
+                }, Tabs);
+                this.observeComponentCreation2((elmtId, isInitialRender) => {
+                    ForEach.create();
+                    const forEachItemGenFunction = (_item, index) => {
+                        const item = _item;
+                        this.observeComponentCreation2((elmtId, isInitialRender) => {
+                            TabContent.create(() => {
+                                this.observeComponentCreation2((elmtId, isInitialRender) => {
+                                    If.create();
+                                    if (this.currentIndex === 0) {
+                                        this.ifElseBranchUpdateFunction(0, () => {
+                                            {
+                                                this.observeComponentCreation2((elmtId, isInitialRender) => {
+                                                    if (isInitialRender) {
+                                                        let componentCall = new Recommend(this, {}, undefined, elmtId, () => { }, { page: "entry/src/main/ets/pages/Layout.ets", line: 46, col: 15 });
+                                                        ViewPU.create(componentCall);
+                                                        let paramsLambda = () => {
+                                                            return {};
+                                                        };
+                                                        componentCall.paramsGenerator_ = paramsLambda;
+                                                    }
+                                                    else {
+                                                        this.updateStateVarsOfChildByElmtId(elmtId, {});
+                                                    }
+                                                }, { name: "Recommend" });
+                                            }
+                                        });
+                                    }
+                                    else if (this.currentIndex === 1) {
+                                        this.ifElseBranchUpdateFunction(1, () => {
+                                            {
+                                                this.observeComponentCreation2((elmtId, isInitialRender) => {
+                                                    if (isInitialRender) {
+                                                        let componentCall = new Find(this, {}, undefined, elmtId, () => { }, { page: "entry/src/main/ets/pages/Layout.ets", line: 48, col: 15 });
+                                                        ViewV2.create(componentCall);
+                                                        let paramsLambda = () => {
+                                                            return {};
+                                                        };
+                                                        componentCall.paramsGenerator_ = paramsLambda;
+                                                    }
+                                                    else {
+                                                        this.updateStateVarsOfChildByElmtId(elmtId, {});
+                                                    }
+                                                }, { name: "Find" });
+                                            }
+                                        });
+                                    }
+                                    else if (this.currentIndex === 2) {
+                                        this.ifElseBranchUpdateFunction(2, () => {
+                                            {
+                                                this.observeComponentCreation2((elmtId, isInitialRender) => {
+                                                    if (isInitialRender) {
+                                                        let componentCall = new Community(this, {}, undefined, elmtId, () => { }, { page: "entry/src/main/ets/pages/Layout.ets", line: 50, col: 15 });
+                                                        ViewPU.create(componentCall);
+                                                        let paramsLambda = () => {
+                                                            return {};
+                                                        };
+                                                        componentCall.paramsGenerator_ = paramsLambda;
+                                                    }
+                                                    else {
+                                                        this.updateStateVarsOfChildByElmtId(elmtId, {});
+                                                    }
+                                                }, { name: "Community" });
+                                            }
+                                        });
+                                    }
+                                    else if (this.currentIndex === 3) {
+                                        this.ifElseBranchUpdateFunction(3, () => {
+                                            {
+                                                this.observeComponentCreation2((elmtId, isInitialRender) => {
+                                                    if (isInitialRender) {
+                                                        let componentCall = new Mine(this, {}, undefined, elmtId, () => { }, { page: "entry/src/main/ets/pages/Layout.ets", line: 52, col: 15 });
+                                                        ViewPU.create(componentCall);
+                                                        let paramsLambda = () => {
+                                                            return {};
+                                                        };
+                                                        componentCall.paramsGenerator_ = paramsLambda;
+                                                    }
+                                                    else {
+                                                        this.updateStateVarsOfChildByElmtId(elmtId, {});
+                                                    }
+                                                }, { name: "Mine" });
+                                            }
+                                        });
+                                    }
+                                    else {
+                                        this.ifElseBranchUpdateFunction(4, () => {
+                                        });
+                                    }
+                                }, If);
+                                If.pop();
+                            });
+                            TabContent.tabBar({ builder: () => {
+                                    this.tabBuilder.call(this, item, index);
+                                } });
+                            TabContent.backgroundColor('#131215');
+                            TabContent.expandSafeArea([SafeAreaType.SYSTEM], [SafeAreaEdge.TOP, SafeAreaEdge.BOTTOM]);
+                        }, TabContent);
+                        TabContent.pop();
+                    };
+                    this.forEachUpdateFunction(elmtId, this.tabData, forEachItemGenFunction, undefined, true, false);
+                }, ForEach);
+                ForEach.pop();
+                Tabs.pop();
+            }, { moduleName: "entry", pagePath: "entry/src/main/ets/pages/Layout" });
+            NavDestination.onReady((context) => {
+                this.pathStack = context.pathStack;
+            });
+        }, NavDestination);
+        NavDestination.pop();
+    }
+    rerender() {
+        this.updateDirtyElements();
+    }
+}
+__decorate([
+    Local
+], Layout.prototype, "currentIndex", void 0);
+(function () {
+    if (typeof NavigationBuilderRegister === "function") {
+        NavigationBuilderRegister("Layout", wrapBuilder(LayoutBuilder));
+    }
+})();
+//# sourceMappingURL=Layout.js.mapÂ”ÙFD:\DevEco_projects\initial_test\entry\src\main\ets\pages\Community.etsÙAD:\DevEco_projects\initial_test\entry\src\main\ets\pages\Find.etsÙAD:\DevEco_projects\initial_test\entry\src\main\ets\pages\Mine.etsÙFD:\DevEco_projects\initial_test\entry\src\main\ets\pages\Recommend.etsÙCD:\DevEco_projects\initial_test\entry\src\main\ets\pages\Layout.etsÔrBšªmoduleName±isLocalDependency¯isNodeEntryFile§pkgPath±belongProjectPath§pkgNameªpkgVersion±dependencyPkgInfo°belongModulePath¯hostModulesInfo¥entryÃÂÙ%D:\DevEco_projects\initial_test\entry¿D:\DevEco_projects\initial_test¥entry¥1.0.0Ô  Ù%D:\DevEco_projects\initial_test\entryÃÚàimport { Community } from "./Community";
+import { Find } from "./Find";
+import { Mine } from "./Mine";
+import { Recommend } from "./Recommend";
+
+interface TabClass{
+  text:string
+  icon:ResourceStr
+}
+
+// è·³è½¬é¡µé¢å…¥å£å‡½æ•°
+@Builder
+export function LayoutBuilder() {
+  Layout();
+}
+
+@ComponentV2
+struct Layout {
+  @Local currentIndex: number=0
+  //æ§åˆ¶è·³è½¬çš„å¯¹è±¡
+  pathStack: NavPathStack = new NavPathStack();
+  tabData: TabClass[]=[
+    {text:"æ¨è",icon:$r('app.media.recommend')},
+    {text:"å‘ç°",icon:$r('app.media.discovery')},
+    {text:"åŠ¨æ€",icon:$r('app.media.community')},
+    {text:"æˆ‘çš„",icon:$r('app.media.mine')}
+  ]
+
+  @Builder tabBuilder (item : TabClass, index: number) {
+    Column({space:5 }){
+      Image(item.icon)
+        .width(24)
+        .fillColor(this.currentIndex === index?'#FF00AA':'#FFFFFF')
+      Text(item.text)
+        .fontSize(14)
+        .fontColor(this.currentIndex === index?'#FF00AA':'#FFFFFF')
+    }
+  }
+
+  build() {
+    NavDestination() {
+      Tabs({barPosition:BarPosition.End}){
+        ForEach(this.tabData,(item:TabClass,index:number)=>{
+          TabContent(){
+            if(this.currentIndex===0){
+              Recommend()
+            }else if(this.currentIndex===1){
+              Find()
+            }else if(this.currentIndex===2){
+              Community()
+            }else if(this.currentIndex===3){
+              Mine()
+            }
+          }
+          .tabBar(this.tabBuilder(item,index))
+          .backgroundColor('#131215')
+          .expandSafeArea([SafeAreaType.SYSTEM],[SafeAreaEdge.TOP,SafeAreaEdge.BOTTOM])
+        })
+      }
+      .backgroundColor('#003A38')
+      .onChange((index: number) => {
+        this.currentIndex=index
+      })
+      .expandSafeArea([SafeAreaType.SYSTEM],[SafeAreaEdge.TOP,SafeAreaEdge.BOTTOM])
+    }
+    //.title('Layout')
+    .onReady((context: NavDestinationContext) => {
+      this.pathStack = context.pathStack;
+    })
+  }
+}ÀÔrC”¦./Find«./Community¦./Mine«./RecommendÔrD—ªassertions¨external¢id¤meta±moduleSideEffectsªresolvedByµsyntheticNamedExportsAÂÙAD:\DevEco_projects\initial_test\entry\src\main\ets\pages\Find.etsAÃªoh-resolveÂDAÂÙFD:\DevEco_projects\initial_test\entry\src\main\ets\pages\Community.etsAÃªoh-resolveÂDAÂÙAD:\DevEco_projects\initial_test\entry\src\main\ets\pages\Mine.etsAÃªoh-resolveÂDAÂÙFD:\DevEco_projects\initial_test\entry\src\main\ets\pages\Recommend.etsAÃªoh-resolveÂ’ÔrE–§version¤fileªsourceRoot§sources¥names¨mappings©Layout.js ‘ªLayout.etsÜ ½˜”    ”  ”	  	”  ”  ”  ”'  '”(  (˜”   ” ”	 	” ” ” ” ” ˜”   ” ”	 	” ” ” ” ” ˜”   ” ”	 	” ” ” ”' '”( (’”  
+ ” 
+””   ” ” ” ’”( ”. ‘” ’” ” ‘”  ’” ” ”” ”  ”) ,”+ .‘” ™” ” ” 	” 
+” ” ” ”Ì -”Ì .™” ” ” 	” 
+” ” ” ”Ì -”Ì .™” ” ” 	” 
+” ” ” ”Ì -”Ì .™” ” ” 	” 
+” ” ” ”Ì (”Ì )‘”	 ‘” –” ” ” ” &” (” 5˜” ” 
+” ” ”! ”# ”$ ”& –” ” ” ” ” ”" –” ” ” 	” ” ” Ü ” ” ”  	”  ”  ”   ”!  ”-  $”2  )”7  .”8  .”9  /”:  /”ÌC  8”ÌD  8”ÌE  9”ÌF  9”ÌO  ÌB–” !” !
+” !” !” !”! !–” !” !
+” "	” "” "” "Ü ” !” !
+” #	” #” #” #”  #”, #$”1 #)”6 #.”7 #.”8 #/”9 #/”ÌB #8”ÌC #8”ÌD #9”ÌE #9”ÌN #ÌB’” !” !
+’” ” 
+‘” %‘” 'š” )” )
+”  )”" )”- )”/ )”: )#”; )$”> )'”Ì@ )(–” )” )
+” ;”( ;”) ;”2 ; ™” )” )
+” <”! <”" <”# <”( <”* < ”, <"—” =” =” =”) =”, =”1 =”2 =’” >” >Ü ” )” )
+” ?”' ?”( ?”) ?”5 ?#”6 ?$”< ?*”= ?+”? ?,”Ì@ ?-”ÌL ?9”ÌM ?:”ÌP ?=”ÌR ?>”Ì^ ?ÌJ”Ì_ ?ÌK”Ìe ?ÌQ”Ìf ?ÌR’” *” *’”; *,”Ì@ *8˜”$ ,”( ,”, ,”- ,”9 , ”> ,#”? ,$”ÌA ,%’”ÌP -”ÌY -‘”% .˜”) .”- .”1 .”2 .”> .&”ÌC .)”ÌD .*”ÌF .+’”ÌP /”ÌT /‘”% 0˜”) 0”- 0”1 0”2 0”> 0&”ÌC 0)”ÌD 0*”ÌF 0+’”ÌP 1”ÌY 1‘”% 2˜”) 2”- 2”1 2”2 2”> 2&”ÌC 2)”ÌD 2*”ÌF 2+’”ÌP 3”ÌT 3‘”% 4‘”% 4’”' 6”- 6˜”$ 6”( 6”) 6”3 6!”? 6"”ÌC 6&”ÌE 6'”ÌJ 6,””' 7”6 7”7 7”Ì@ 7$Ü ”' 8”5 8”6 8”7 8”ÌC 8'”ÌD 8(”ÌJ 8.”ÌK 8/”ÌM 80”ÌN 81”ÌZ 8=”Ì[ 8>”Ì^ 8ÌA”Ì` 8ÌB”Ìl 8ÌN”Ìm 8ÌO”Ìs 8ÌU”Ìt 8ÌV””7 *”; *”< *”ÌC *’” *” *’” )” )
+—” ÌB”" ÌB”# ÌB”$ ÌB”+ ÌB,”- ÌB.”/ ÌB0™” ÌC” ÌC
+” ÌC” ÌC”! ÌC”( ÌC”) ÌC”2 ÌC(”3 ÌC)’” ÌD” ÌD‘” ÌE‘”  	’” ”	 ‘”, ÔrF–§version¤file§sources®sourcesContent¥names¨mappingsÀ‘À‘ÀÜ Ã‘”    ‘”   ‘”   ‘”   ‘”   ‘”   ‘”   ‘”   ‘”   ‘”  	 ‘”  
+ ‘”   ‘”   ‘”   ‘”   ‘”   ‘”   ‘”   ‘”   ‘”   ‘”   ‘”   ‘”   ‘”   ‘”   ‘”   ‘”   ‘”   ‘”   ‘”   ‘”   ‘”   ‘”    ‘”  ! ‘”  " ‘”  # ‘”  $ ‘”  % ‘”  & ‘”  ' ‘”  ( ‘”  ) ‘”  * ‘”  + ‘”  , ‘”  - ‘”  . ‘”  / ‘”  0 ‘”  1 ‘”  2 ‘”  3 ‘”  4 ‘”  5 ‘”  6 ‘”  7 ‘”  8 ‘”  9 ‘”  : ‘”  ; ‘”  < ‘”  = ‘”  > ‘”  ? ‘”  Ì@ ‘”  ÌA ‘”  ÌB ‘”  ÌC ‘”  ÌD ‘”  ÌE ‘”  ÌF ‘”  ÌG ‘”  ÌH ‘”  ÌI ‘”  ÌJ ‘”  ÌK ‘”  ÌL ‘”  ÌM ‘”  ÌN ‘”  ÌO ‘”  ÌP ‘”  ÌQ ‘”  ÌR ‘”  ÌS ‘”  ÌT ‘”  ÌU ‘”  ÌV ‘”  ÌW ‘”  ÌX ‘”  ÌY ‘”  ÌZ ‘”  Ì[ ‘”  Ì\ ‘”  Ì] ‘”  Ì^ ‘”  Ì_ ‘”  Ì` ‘”  Ìa ‘”  Ìb ‘”  Ìc ‘”  Ìd ‘”  Ìe ‘”  Ìf ‘”  Ìg ‘”  Ìh ‘”  Ìi ‘”  Ìj ‘”  Ìk ‘”  Ìl ‘”  Ìm ‘”  Ìn ‘”  Ìo ‘”  Ìp ‘”  Ìq ‘”  Ìr ‘”  Ìs ‘”  Ìt ‘”  Ìu ‘”  Ìv ‘”  Ìw ‘”  Ìx ‘”  Ìy ‘”  Ìz ‘”  Ì{ ‘”  Ì| ‘”  Ì} ‘”  Ì~ ‘”  Ì ‘”  Ì€ ‘”  Ì ‘”  Ì‚ ‘”  Ìƒ ‘”  Ì„ ‘”  Ì… ‘”  Ì† ‘”  Ì‡ ‘”  Ìˆ ‘”  Ì‰ ‘”  ÌŠ ‘”  Ì‹ ‘”  ÌŒ ‘”  Ì ‘”  Ì ‘”  Ì ‘”  Ì ‘”  Ì‘ ‘”  Ì’ ‘”  Ì“ ‘”  Ì” ‘”  Ì• ‘”  Ì– ‘”  Ì— ‘”  Ì˜ ‘”  Ì™ ‘”  Ìš ‘”  Ì› ‘”  Ìœ ‘”  Ì ‘”  Ì ‘”  ÌŸ ‘”  Ì  ‘”  Ì¡ ‘”  Ì¢ ‘”  Ì£ ‘”  Ì¤ ‘”  Ì¥ ‘”  Ì¦ ‘”  Ì§ ‘”  Ì¨ ‘”  Ì© ‘”  Ìª ‘”  Ì« ‘”  Ì¬ ‘”  Ì­ ‘”  Ì® ‘”  Ì¯ ‘”  Ì° ‘”  Ì± ‘”  Ì² ‘”  Ì³ ‘”  Ì´ ‘”  Ìµ ‘”  Ì¶ ‘”  Ì· ‘”  Ì¸ ‘”  Ì¹ ‘”  Ìº ‘”  Ì» ‘”  Ì¼ ‘”  Ì½ ‘”  Ì¾ ‘”  Ì¿ ‘”  ÌÀ ‘”  ÌÁ ‘”  ÌÂ ÂÔ  ÔrG”²dynamicImportCache¹exportAllDeclarationCache»exportNamedDeclarationCache«importCache‘ÔrH–¤type¥start£end«declarationªspecifiers¦source¶ExportNamedDeclarationÍcÍGÔrI™¤type¥start£end¢idªexpression©generator¥async¦params¤body³FunctionDeclarationÍjÍGÔrJ”¤type¥start£end¤nameªIdentifierÍsÍ€­LayoutBuilderÂÂÂ‘ÔrK•¤type¥start£end¤left¥right±AssignmentPatternÍÍJªIdentifierÍÍ‡¦parentÔrL•¤type¥start£end¥value£raw§LiteralÍŠÍÀ¤nullÔrM”¤type¥start£end¤body®BlockStatementÍÍG‘M®BlockStatementÍ—ÍD‘ÔrN”¤type¥start£endªexpression³ExpressionStatementÍ¢Í=ÔrO–¤type¥start£end¦callee©arguments¨optional®CallExpressionÍ¢Í<ÔrP—¤type¥start£end¦object¨property¨computed¨optional°MemberExpressionÍ¢ÍÔÔrQ–¤type¥start£end¤testªconsequent©alternateµConditionalExpressionÍ£Í¹JªIdentifierÍ£Í©¦parentJªIdentifierÍ¬Í²¦parentÔrR“¤type¥start£end®ThisExpressionÍµÍ¹JªIdentifierÍ»ÍÔ¹observeComponentCreation2ÂÂ’I·ArrowFunctionExpressionÍÕÍ'ÀÂÂÂ’JªIdentifierÍÖÍÜ¦elmtIdJªIdentifierÍŞÍí¯isInitialRenderM®BlockStatementÍòÍ'‘Q«IfStatementÍÍJªIdentifierÍÍ¯isInitialRenderM®BlockStatementÍÍ£”ÔrS•¤type¥start£end¬declarations¤kind³VariableDeclarationÍ)ÍÅ‘ÔrT•¤type¥start£end¢id¤init²VariableDeclaratorÍ-ÍÄJªIdentifierÍ-Í:­componentCallÔrU•¤type¥start£end¦callee©arguments­NewExpressionÍ=ÍÄJªIdentifierÍAÍG¦Layout–QµConditionalExpressionÍHÍ^JªIdentifierÍHÍN¦parentJªIdentifierÍQÍW¦parentR®ThisExpressionÍZÍ^ÔrV”¤type¥start£endªproperties°ObjectExpressionÍ`ÍbJªIdentifierÍdÍm©undefinedJªIdentifierÍoÍu¦elmtIdI·ArrowFunctionExpressionÍwÍ€ÀÂÂÂM®BlockStatementÍ}Í€V°ObjectExpressionÍ‚ÍÃ“ÔrW™¤type¥start£end¦method©shorthand¨computed£key¥value¤kind¨PropertyÍ„Í¯ÂÂÂJªIdentifierÍ„Íˆ¤pageL§LiteralÍŠÍ¯Ù#entry/src/main/ets/pages/Layout.etsÙ%"entry/src/main/ets/pages/Layout.ets"¤initW¨PropertyÍ±Í¹ÂÂÂJªIdentifierÍ±Íµ¤lineL§LiteralÍ·Í¹¢14¤initW¨PropertyÍ»ÍÁÂÂÂJªIdentifierÍ»Í¾£colL§LiteralÍÀÍÁ¡3¤init£letN³ExpressionStatementÍ×ÍôO®CallExpressionÍ×ÍóP°MemberExpressionÍ×ÍäJªIdentifierÍ×Íİ¦ViewV2JªIdentifierÍŞÍä¦createÂÂ‘JªIdentifierÍåÍò­componentCallÂS³VariableDeclarationÍÍT‘T²VariableDeclaratorÍ
+ÍSJªIdentifierÍ
+Í¬paramsLambdaI·ArrowFunctionExpressionÍÍSÀÂÂÂM®BlockStatementÍÍS‘ÔrX”¤type¥start£end¨argument¯ReturnStatementÍ6Í@V°ObjectExpressionÍ=Í?£letN³ExpressionStatementÍfÍ”ÔrY–¤type¥start£end¨operator¤left¥right´AssignmentExpressionÍfÍ“¡=P°MemberExpressionÍfÍ„JªIdentifierÍfÍs­componentCallJªIdentifierÍtÍ„°paramsGenerator_ÂÂJªIdentifierÍ‡Í“¬paramsLambdaM®BlockStatementÍ¶Í‘N³ExpressionStatementÍÉÍO®CallExpressionÍÉÍP°MemberExpressionÍÉÍ QµConditionalExpressionÍÊÍàJªIdentifierÍÊÍĞ¦parentJªIdentifierÍÓÍÙ¦parentR®ThisExpressionÍÜÍàJªIdentifierÍâÍ ¾updateStateVarsOfChildByElmtIdÂÂ’JªIdentifierÍÍ¦elmtIdV°ObjectExpressionÍ	ÍÂV°ObjectExpressionÍ)Í;‘W¨PropertyÍ+Í9ÂÂÂJªIdentifierÍ+Í/¤nameL§LiteralÍ1Í9¦Layout¨"Layout"¤initÂÀ”ÔrZ•¤type¥start£endªspecifiers¦source±ImportDeclarationÍÂÍê‘Ôr[•¤type¥start£end¨imported¥local¯ImportSpecifierÍËÍÔJªIdentifierÍËÍÔ©CommunityJªIdentifierÍËÍÔ©CommunityL§LiteralÍÜÍé«./Community­"./Community"Z±ImportDeclarationÍìÍ
+‘[¯ImportSpecifierÍõÍùJªIdentifierÍõÍù¤FindJªIdentifierÍõÍù¤FindL§LiteralÍÍ	¦./Find¨"./Find"Z±ImportDeclarationÍÍ*‘[¯ImportSpecifierÍÍJªIdentifierÍÍ¤MineJªIdentifierÍÍ¤MineL§LiteralÍ!Í)¦./Mine¨"./Mine"Z±ImportDeclarationÍ,ÍT‘[¯ImportSpecifierÍ5Í>JªIdentifierÍ5Í>©RecommendJªIdentifierÍ5Í>©RecommendL§LiteralÍFÍS«./Recommend­"./Recommend"

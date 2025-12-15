@@ -1,0 +1,82 @@
+{
+  "entry\\src\\main\\ets\\pages\\Ads.ets": [
+    "NavDestination",
+    "Stack",
+    "Image",
+    "Button"
+  ],
+  "entry\\src\\main\\ets\\pages\\Layout.ets": [
+    "Column",
+    "Image",
+    "Text",
+    "NavDestination",
+    "Tabs",
+    "ForEach",
+    "TabContent",
+    "If"
+  ],
+  "entry\\src\\main\\ets\\pages\\Community.ets": [
+    "Row",
+    "Image",
+    "Column",
+    "Text",
+    "List",
+    "ForEach",
+    "ListItem"
+  ],
+  "entry\\src\\main\\ets\\pages\\Find.ets": [
+    "Column",
+    "Text",
+    "List",
+    "ForEach",
+    "ListItem",
+    "Row",
+    "Stack",
+    "Image",
+    "If"
+  ],
+  "entry\\src\\main\\ets\\utils\\AvPlayerManager.ets": [
+    "If"
+  ],
+  "entry\\src\\main\\ets\\pages\\Mine.ets": [
+    "Column",
+    "Stack",
+    "Image",
+    "Text",
+    "Row",
+    "ForEach"
+  ],
+  "entry\\src\\main\\ets\\pages\\Recommend.ets": [
+    "Row",
+    "Text",
+    "Image",
+    "Column",
+    "TextInput",
+    "Swiper",
+    "ForEach",
+    "List",
+    "ListItem",
+    "Stack"
+  ],
+  "entry\\src\\main\\ets\\pages\\Play.ets": [
+    "Button",
+    "NavDestination",
+    "Stack",
+    "Image",
+    "Column",
+    "Row",
+    "Text",
+    "Badge",
+    "Slider",
+    "List",
+    "ForEach",
+    "ListItem",
+    "If"
+  ],
+  "entry\\src\\main\\ets\\entryability\\EntryAbility.ets": [
+    "If"
+  ],
+  "entry\\src\\main\\ets\\pages\\Index.ets": [
+    "Navigation"
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "modulePathMap": {
+    "entry": "D:\\DevEco_projects\\initial_test\\entry"
+  },
+  "compileMode": "esmodule",
+  "projectRootPath": "D:\\DevEco_projects\\initial_test",
+  "nodeModulesPath": "D:\\DevEco_projects\\initial_test\\entry\\build\\default\\intermediates\\loader_out\\default\\node_modules",
+  "byteCodeHarInfo": {},
+  "declarationEntry": [],
+  "moduleName": "entry",
+  "hspNameOhmMap": {},
+  "harNameOhmMap": {},
+  "packageManagerType": "ohpm",
+  "compileEntry": [
+    "D:\\DevEco_projects\\initial_test\\entry\\src\\main\\ets\\pages\\Ads.ets",
+    "D:\\DevEco_projects\\initial_test\\entry\\src\\main\\ets\\pages\\Layout.ets",
+    "D:\\DevEco_projects\\initial_test\\entry\\src\\main\\ets\\pages\\Play.ets"
+  ],
+  "otherCompileFiles": [],
+  "dynamicImportLibInfo": {},
+  "routerMap": [
+    {
+      "ohmurl": "@normalized:N&&&entry/src/main/ets/pages/Ads&",
+      "name": "Ads",
+      "pageSourceFile": "D:\\DevEco_projects\\initial_test\\entry\\src\\main\\ets\\pages\\Ads.ets",
+      "buildFunction": "AdsBuilder"
+    },
+    {
+      "ohmurl": "@normalized:N&&&entry/src/main/ets/pages/Layout&",
+      "name": "Layout",
+      "pageSourceFile": "D:\\DevEco_projects\\initial_test\\entry\\src\\main\\ets\\pages\\Layout.ets",
+      "buildFunction": "LayoutBuilder"
+    },
+    {
+      "ohmurl": "@normalized:N&&&entry/src/main/ets/pages/Play&",
+      "name": "Play",
+      "pageSourceFile": "D:\\DevEco_projects\\initial_test\\entry\\src\\main\\ets\\pages\\Play.ets",
+      "buildFunction": "PlayBuilder"
+    }
+  ],
+  "hspResourcesMap": {},
+  "updateVersionInfo": {},
+  "anBuildOutPut": "D:\\DevEco_projects\\initial_test\\entry\\build\\default\\intermediates\\loader_out\\default\\an\\arm64-v8a",
+  "anBuildMode": "type"
+}

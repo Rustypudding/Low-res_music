@@ -1,0 +1,1351 @@
+Ôr@Ÿªassertions¤code´customTransformCache¬dependencies¢id¤meta±moduleSideEffects¬originalCode±originalSourcemap«resolvedIds®sourcemapChainµsyntheticNamedExportsµtransformDependencies®transformFiles¨cacheAstÔrAÚ’var __decorate = (this && this.__decorate) || function (decorators, target, key, desc) {
+    var c = arguments.length, r = c < 3 ? target : desc === null ? desc = Object.getOwnPropertyDescriptor(target, key) : desc, d;
+    if (typeof Reflect === "object" && typeof Reflect.decorate === "function") r = Reflect.decorate(decorators, target, key, desc);
+    else for (var i = decorators.length - 1; i >= 0; i--) if (d = decorators[i]) r = (c < 3 ? d(r) : c > 3 ? d(target, key, r) : d(target, key)) || r;
+    return c > 3 && r && Object.defineProperty(target, key, r), r;
+};
+if (!("finalizeConstruction" in ViewPU.prototype)) {
+    Reflect.set(ViewPU.prototype, "finalizeConstruction", () => { });
+}
+import { GlobalMusic } from "../models/gloalMusic";
+import { AppStorageV2 } from "@kit.ArkUI";
+import { playerManager } from "../utils/AvPlayerManager";
+// è·³è½¬é¡µé¢å…¥å£å‡½æ•°
+export function PlayBuilder(parent = null) {
+    {
+        (parent ? parent : this).observeComponentCreation2((elmtId, isInitialRender) => {
+            if (isInitialRender) {
+                let componentCall = new Play(parent ? parent : this, {}, undefined, elmtId, () => { }, { page: "entry/src/main/ets/pages/Play.ets", line: 9, col: 3 });
+                ViewV2.create(componentCall);
+                let paramsLambda = () => {
+                    return {};
+                };
+                componentCall.paramsGenerator_ = paramsLambda;
+            }
+            else {
+                (parent ? parent : this).updateStateVarsOfChildByElmtId(elmtId, {});
+            }
+        }, { name: "Play" });
+    }
+}
+class Play extends ViewV2 {
+    constructor(parent, params, __localStorage, elmtId = -1, paramsLambda, extraInfo) {
+        super(parent, elmtId, extraInfo);
+        this.panelHeight = '0%';
+        this.panelOpacity = 0;
+        this.pathStack = new NavPathStack();
+        this.songs = [
+            {
+                img: 'http://yjy-teach-oss.oss-cn-beijing.aliyuncs.com/HeimaCloudMusic/0.jpg',
+                name: 'ç›´åˆ°ä¸–ç•Œçš„å°½å¤´',
+                author: 'WANDS',
+                url: 'http://yjy-teach-oss.oss-cn-beijing.aliyuncs.com/HeimaCloudMusic/0.m4a',
+                id: '0000'
+            },
+            {
+                img: 'http://yjy-teach-oss.oss-cn-beijing.aliyuncs.com/HeimaCloudMusic/1.jpg',
+                name: 'ç”»',
+                author: 'èµµç£Š',
+                url: 'http://yjy-teach-oss.oss-cn-beijing.aliyuncs.com/HeimaCloudMusic/1.mp3',
+                id: '0001'
+            },
+            {
+                img: 'http://yjy-teach-oss.oss-cn-beijing.aliyuncs.com/HeimaCloudMusic/2.jpg',
+                name: 'Sweet Dreams',
+                author: 'TPaul Sax / Eurythmics',
+                url: 'http://yjy-teach-oss.oss-cn-beijing.aliyuncs.com/HeimaCloudMusic/2.mp3',
+                id: '0002'
+            },
+            {
+                img: 'http://yjy-teach-oss.oss-cn-beijing.aliyuncs.com/HeimaCloudMusic/3.jpg',
+                name: 'å¥¢é¦™å¤«äºº',
+                author: 'å‡¤å‡°ä¼ å¥‡',
+                url: 'http://yjy-teach-oss.oss-cn-beijing.aliyuncs.com/HeimaCloudMusic/3.m4a',
+                id: '0003'
+            },
+            {
+                img: 'http://yjy-teach-oss.oss-cn-beijing.aliyuncs.com/HeimaCloudMusic/4.jpg',
+                name: 'ç©ºå¿ƒ',
+                author: 'å…‰æ³½',
+                url: 'http://yjy-teach-oss.oss-cn-beijing.aliyuncs.com/HeimaCloudMusic/4.mp3',
+                id: '0004'
+            },
+            {
+                img: 'http://yjy-teach-oss.oss-cn-beijing.aliyuncs.com/HeimaCloudMusic/5.jpg',
+                name: 'åè½¬åœ°çƒ',
+                author: 'æ½˜çŽ®æŸ',
+                url: 'http://yjy-teach-oss.oss-cn-beijing.aliyuncs.com/HeimaCloudMusic/5.mp3',
+                id: '0005'
+            },
+            {
+                img: 'http://yjy-teach-oss.oss-cn-beijing.aliyuncs.com/HeimaCloudMusic/6.jpg',
+                name: 'No.9',
+                author: 'T-ara',
+                url: 'http://yjy-teach-oss.oss-cn-beijing.aliyuncs.com/HeimaCloudMusic/6.m4a',
+                id: '0006'
+            },
+            {
+                img: 'http://yjy-teach-oss.oss-cn-beijing.aliyuncs.com/HeimaCloudMusic/7.jpg',
+                name: 'å­¤ç‹¬',
+                author: 'G.E.M.é‚“ç´«æ£‹',
+                url: 'http://yjy-teach-oss.oss-cn-beijing.aliyuncs.com/HeimaCloudMusic/7.m4a',
+                id: '0007'
+            },
+            {
+                img: 'http://yjy-teach-oss.oss-cn-beijing.aliyuncs.com/HeimaCloudMusic/8.jpg',
+                name: 'Lose Control',
+                author: 'Hedley',
+                url: 'http://yjy-teach-oss.oss-cn-beijing.aliyuncs.com/HeimaCloudMusic/8.m4a',
+                id: '0008'
+            },
+            {
+                img: 'http://yjy-teach-oss.oss-cn-beijing.aliyuncs.com/HeimaCloudMusic/9.jpg',
+                name: 'å€©å¥³å¹½é­‚',
+                author: 'å¼ å›½è£',
+                url: 'http://yjy-teach-oss.oss-cn-beijing.aliyuncs.com/HeimaCloudMusic/9.m4a',
+                id: '0009'
+            },
+            {
+                img: 'http://yjy-teach-oss.oss-cn-beijing.aliyuncs.com/HeimaCloudMusic/10.jpg',
+                name: 'åŒ—äº¬åŒ—äº¬',
+                author: 'æ±ªå³°',
+                url: 'http://yjy-teach-oss.oss-cn-beijing.aliyuncs.com/HeimaCloudMusic/10.m4a',
+                id: '0010'
+            },
+            {
+                img: 'http://yjy-teach-oss.oss-cn-beijing.aliyuncs.com/HeimaCloudMusic/11.jpg',
+                name: 'è‹¦ç¬‘',
+                author: 'æ±ªè‹æ³·',
+                url: 'http://yjy-teach-oss.oss-cn-beijing.aliyuncs.com/HeimaCloudMusic/11.mp3',
+                id: '0011'
+            },
+            {
+                img: 'http://yjy-teach-oss.oss-cn-beijing.aliyuncs.com/HeimaCloudMusic/12.jpg',
+                name: 'ä¸€ç”Ÿæ‰€çˆ±',
+                author: 'å¢å† å»· / èŽ«æ–‡è”š',
+                url: 'http://yjy-teach-oss.oss-cn-beijing.aliyuncs.com/HeimaCloudMusic/12.m4a',
+                id: '0012'
+            },
+            {
+                img: 'http://yjy-teach-oss.oss-cn-beijing.aliyuncs.com/HeimaCloudMusic/13.jpg',
+                name: 'æœˆåŠå°å¤œæ›²',
+                author: 'æŽå…‹å‹¤',
+                url: 'http://yjy-teach-oss.oss-cn-beijing.aliyuncs.com/HeimaCloudMusic/13.mp3',
+                id: '0013'
+            },
+            {
+                img: 'http://yjy-teach-oss.oss-cn-beijing.aliyuncs.com/HeimaCloudMusic/14.jpg',
+                name: 'Rolling in the Deep',
+                author: 'Adele',
+                url: 'http://yjy-teach-oss.oss-cn-beijing.aliyuncs.com/HeimaCloudMusic/14.m4a',
+                id: '0014'
+            },
+            {
+                img: 'http://yjy-teach-oss.oss-cn-beijing.aliyuncs.com/HeimaCloudMusic/15.jpg',
+                name: 'æµ·é˜”å¤©ç©º',
+                author: 'Beyond',
+                url: 'http://yjy-teach-oss.oss-cn-beijing.aliyuncs.com/HeimaCloudMusic/15.m4a',
+                id: '0015'
+            }
+        ];
+        this.playState = AppStorageV2.connect(GlobalMusic, 'SONG_KEY', () => new GlobalMusic());
+        this.finalizeConstruction();
+    }
+    deleteButton(index, parent = null) {
+        this.observeComponentCreation2((elmtId, isInitialRender) => {
+            Button.createWithLabel('åˆ é™¤');
+            Button.backgroundColor('#ec5c87');
+            Button.fontColor('#fff');
+            Button.width(80);
+            Button.height('100%');
+            Button.type(ButtonType.Normal);
+            Button.onClick(() => {
+                playerManager.removeSong(index);
+                this.pathStack.pop();
+            });
+        }, Button);
+        Button.pop();
+    }
+    number2time(number) {
+        // æ¯«ç§’ â†’ ç§’ â†’ åˆ†+ç§’; å…ˆåˆ¤æ–­æ˜¯å¦å¤§äºŽ1åˆ†é’Ÿ
+        if (number > 60 * 1000) {
+            const s = Math.floor(number / 1000 % 60);
+            const m = Math.floor(number / 1000 / 60);
+            const second = s.toString().padStart(2, '0');
+            const minute = m.toString().padStart(2, '0');
+            return minute + ':' + second;
+        }
+        else {
+            const s = Math.floor(number / 1000 % 60);
+            const second = s.toString().padStart(2, '0');
+            return '00:' + second;
+        }
+    }
+    initialRender() {
+        this.observeComponentCreation2((elmtId, isInitialRender) => {
+            NavDestination.create(() => {
+                this.observeComponentCreation2((elmtId, isInitialRender) => {
+                    Stack.create({ alignContent: Alignment.Bottom });
+                    Stack.width('100%');
+                    Stack.height('100%');
+                    Stack.backgroundColor(Color.Transparent);
+                }, Stack);
+                this.observeComponentCreation2((elmtId, isInitialRender) => {
+                    // æ’­æ”¾
+                    Stack.create();
+                    // æ’­æ”¾
+                    Stack.width('100%');
+                    // æ’­æ”¾
+                    Stack.height('100%');
+                    // æ’­æ”¾
+                    Stack.backgroundColor(Color.Transparent);
+                }, Stack);
+                this.observeComponentCreation2((elmtId, isInitialRender) => {
+                    // å˜è‰²èƒŒæ™¯
+                    Image.create(this.playState.img);
+                    // å˜è‰²èƒŒæ™¯
+                    Image.width('100%');
+                    // å˜è‰²èƒŒæ™¯
+                    Image.height('100%');
+                    // å˜è‰²èƒŒæ™¯
+                    Image.blur(1000);
+                    // å˜è‰²èƒŒæ™¯
+                    Image.expandSafeArea([SafeAreaType.SYSTEM], [SafeAreaEdge.TOP, SafeAreaEdge.BOTTOM]);
+                }, Image);
+                this.observeComponentCreation2((elmtId, isInitialRender) => {
+                    // å†…å®¹
+                    Column.create();
+                }, Column);
+                this.observeComponentCreation2((elmtId, isInitialRender) => {
+                    // //   æ’­æ”¾ç•Œé¢
+                    Column.create();
+                    // //   æ’­æ”¾ç•Œé¢
+                    Column.layoutWeight(1);
+                    // //   æ’­æ”¾ç•Œé¢
+                    Column.width('100%');
+                }, Column);
+                this.observeComponentCreation2((elmtId, isInitialRender) => {
+                    // å›¾ç‰‡
+                    Stack.create({ alignContent: Alignment.Top });
+                }, Stack);
+                this.observeComponentCreation2((elmtId, isInitialRender) => {
+                    Row.create();
+                    Row.margin({
+                        top: 50
+                    });
+                    Row.width('90%');
+                    Row.aspectRatio(1);
+                    Row.justifyContent(FlexAlign.Center);
+                    Row.padding(24);
+                }, Row);
+                this.observeComponentCreation2((elmtId, isInitialRender) => {
+                    Row.create();
+                    Row.backgroundImage({ "id": 16777241, "type": 20000, params: [], "bundleName": "com.example.initial_test", "moduleName": "entry" });
+                    Row.backgroundImageSize(ImageSize.Cover);
+                    Row.justifyContent(FlexAlign.Center);
+                    Row.width('100%');
+                    Row.borderRadius(400);
+                    Row.clip(true);
+                    Row.aspectRatio(1);
+                }, Row);
+                this.observeComponentCreation2((elmtId, isInitialRender) => {
+                    Image.create(this.playState.img);
+                    Image.width('70%');
+                    Image.borderRadius(400);
+                }, Image);
+                Row.pop();
+                Row.pop();
+                this.observeComponentCreation2((elmtId, isInitialRender) => {
+                    // å”±é’ˆ
+                    Image.create({ "id": 16777251, "type": 20000, params: [], "bundleName": "com.example.initial_test", "moduleName": "entry" });
+                    Context.animation({
+                        duration: 500
+                    });
+                    // å”±é’ˆ
+                    Image.width(200);
+                    // å”±é’ˆ
+                    Image.aspectRatio(1);
+                    // å”±é’ˆ
+                    Image.rotate({
+                        angle: -55,
+                        centerX: 100,
+                        centerY: 30
+                    });
+                    Context.animation(null);
+                }, Image);
+                // å›¾ç‰‡
+                Stack.pop();
+                this.observeComponentCreation2((elmtId, isInitialRender) => {
+                    // æ­Œæ›²ä¿¡æ¯
+                    Stack.create();
+                    // æ­Œæ›²ä¿¡æ¯
+                    Stack.layoutWeight(1);
+                }, Stack);
+                this.observeComponentCreation2((elmtId, isInitialRender) => {
+                    // ç¬¬ä¸€ä¸ª
+                    Column.create({ space: 8 });
+                    // ç¬¬ä¸€ä¸ª
+                    Column.layoutWeight(1);
+                    // ç¬¬ä¸€ä¸ª
+                    Column.justifyContent(FlexAlign.Center);
+                    // ç¬¬ä¸€ä¸ª
+                    Column.zIndex(1);
+                }, Column);
+                this.observeComponentCreation2((elmtId, isInitialRender) => {
+                    Text.create(this.playState.name);
+                    Text.fontSize(28);
+                    Text.fontWeight(FontWeight.Bold);
+                    Text.fontColor('#4bb0c4');
+                }, Text);
+                Text.pop();
+                this.observeComponentCreation2((elmtId, isInitialRender) => {
+                    Text.create(this.playState.author);
+                    Text.fontSize(18);
+                    Text.fontColor('#4bb0c4');
+                }, Text);
+                Text.pop();
+                // ç¬¬ä¸€ä¸ª
+                Column.pop();
+                this.observeComponentCreation2((elmtId, isInitialRender) => {
+                    // ç¬¬äºŒä¸ª
+                    Column.create({ space: 8 });
+                    // ç¬¬äºŒä¸ª
+                    Column.layoutWeight(1);
+                    // ç¬¬äºŒä¸ª
+                    Column.justifyContent(FlexAlign.Center);
+                    // ç¬¬äºŒä¸ª
+                    Column.zIndex(2);
+                }, Column);
+                this.observeComponentCreation2((elmtId, isInitialRender) => {
+                    Text.create(this.playState.name);
+                    Text.fontSize(28);
+                    Text.fontWeight(FontWeight.Bold);
+                    Text.fontColor('#ec5c87');
+                }, Text);
+                Text.pop();
+                this.observeComponentCreation2((elmtId, isInitialRender) => {
+                    Text.create(this.playState.author);
+                    Text.fontSize(18);
+                    Text.fontColor('#ec5c87');
+                }, Text);
+                Text.pop();
+                // ç¬¬äºŒä¸ª
+                Column.pop();
+                this.observeComponentCreation2((elmtId, isInitialRender) => {
+                    // ç¬¬ä¸‰ä¸ª
+                    Column.create({ space: 8 });
+                    // ç¬¬ä¸‰ä¸ª
+                    Column.layoutWeight(1);
+                    // ç¬¬ä¸‰ä¸ª
+                    Column.justifyContent(FlexAlign.Center);
+                    // ç¬¬ä¸‰ä¸ª
+                    Column.zIndex(3);
+                }, Column);
+                this.observeComponentCreation2((elmtId, isInitialRender) => {
+                    Text.create(this.playState.name);
+                    Text.fontSize(28);
+                    Text.fontWeight(FontWeight.Bold);
+                    Text.fontColor(Color.White);
+                }, Text);
+                Text.pop();
+                this.observeComponentCreation2((elmtId, isInitialRender) => {
+                    Text.create(this.playState.author);
+                    Text.fontSize(18);
+                    Text.fontColor(Color.White);
+                }, Text);
+                Text.pop();
+                // ç¬¬ä¸‰ä¸ª
+                Column.pop();
+                // æ­Œæ›²ä¿¡æ¯
+                Stack.pop();
+                this.observeComponentCreation2((elmtId, isInitialRender) => {
+                    // æ“ä½œ
+                    Row.create();
+                    // æ“ä½œ
+                    Row.width('100%');
+                    // æ“ä½œ
+                    Row.justifyContent(FlexAlign.SpaceAround);
+                }, Row);
+                this.observeComponentCreation2((elmtId, isInitialRender) => {
+                    Badge.create({ value: '99+', style: { badgeSize: 12, badgeColor: '#45CCCCCC' } });
+                }, Badge);
+                this.observeComponentCreation2((elmtId, isInitialRender) => {
+                    Image.create({ "id": 16777245, "type": 20000, params: [], "bundleName": "com.example.initial_test", "moduleName": "entry" });
+                    Image.fillColor(Color.White);
+                    Image.width(24);
+                }, Image);
+                Badge.pop();
+                this.observeComponentCreation2((elmtId, isInitialRender) => {
+                    Badge.create({ value: '10W', style: { badgeSize: 12, badgeColor: '#45cccccc' } });
+                }, Badge);
+                this.observeComponentCreation2((elmtId, isInitialRender) => {
+                    Image.create({ "id": 16777243, "type": 20000, params: [], "bundleName": "com.example.initial_test", "moduleName": "entry" });
+                    Image.fillColor(Color.White);
+                    Image.width(18);
+                }, Image);
+                Badge.pop();
+                this.observeComponentCreation2((elmtId, isInitialRender) => {
+                    Badge.create({ value: 'hot', style: { badgeSize: 12, badgeColor: '#a8ff3131' } });
+                }, Badge);
+                this.observeComponentCreation2((elmtId, isInitialRender) => {
+                    Image.create({ "id": 16777240, "type": 20000, params: [], "bundleName": "com.example.initial_test", "moduleName": "entry" });
+                    Image.fillColor(Color.White);
+                    Image.width(24);
+                }, Image);
+                Badge.pop();
+                this.observeComponentCreation2((elmtId, isInitialRender) => {
+                    Badge.create({ value: 'vip', style: { badgeSize: 12, badgeColor: '#b7efd371' } });
+                }, Badge);
+                this.observeComponentCreation2((elmtId, isInitialRender) => {
+                    Image.create({ "id": 16777244, "type": 20000, params: [], "bundleName": "com.example.initial_test", "moduleName": "entry" });
+                    Image.fillColor(Color.White);
+                    Image.width(24);
+                }, Image);
+                Badge.pop();
+                // æ“ä½œ
+                Row.pop();
+                this.observeComponentCreation2((elmtId, isInitialRender) => {
+                    // æ’­æ”¾
+                    Column.create();
+                    // æ’­æ”¾
+                    Column.width('100%');
+                }, Column);
+                this.observeComponentCreation2((elmtId, isInitialRender) => {
+                    // è¿›åº¦æ¡
+                    Row.create({ space: 4 });
+                    // è¿›åº¦æ¡
+                    Row.width('100%');
+                    // è¿›åº¦æ¡
+                    Row.padding(24);
+                }, Row);
+                this.observeComponentCreation2((elmtId, isInitialRender) => {
+                    Text.create(this.number2time(this.playState.time));
+                    Text.fontSize(12);
+                    Text.fontColor(Color.White);
+                }, Text);
+                Text.pop();
+                this.observeComponentCreation2((elmtId, isInitialRender) => {
+                    Slider.create({
+                        value: this.playState.time,
+                        min: 0,
+                        max: this.playState.duration
+                    });
+                    Slider.layoutWeight(1);
+                    Slider.blockColor(Color.White);
+                    Slider.selectedColor(Color.White);
+                    Slider.trackColor('#ccc5c5c5');
+                    Slider.trackThickness(2);
+                    Slider.onChange((value) => {
+                        playerManager.seekPlay(value);
+                    });
+                }, Slider);
+                this.observeComponentCreation2((elmtId, isInitialRender) => {
+                    Text.create(this.number2time(this.playState.duration));
+                    Text.fontSize(12);
+                    Text.fontColor(Color.White);
+                }, Text);
+                Text.pop();
+                // è¿›åº¦æ¡
+                Row.pop();
+                this.observeComponentCreation2((elmtId, isInitialRender) => {
+                    // åˆ‡æ¢
+                    Row.create();
+                    // åˆ‡æ¢
+                    Row.width('100%');
+                    // åˆ‡æ¢
+                    Row.padding({
+                        bottom: 24
+                    });
+                    // åˆ‡æ¢
+                    Row.justifyContent(FlexAlign.SpaceAround);
+                }, Row);
+                this.observeComponentCreation2((elmtId, isInitialRender) => {
+                    If.create();
+                    if (this.playState.playMode === 'auto') {
+                        this.ifElseBranchUpdateFunction(0, () => {
+                            this.observeComponentCreation2((elmtId, isInitialRender) => {
+                                Image.create({ "id": 16777239, "type": 20000, params: [], "bundleName": "com.example.initial_test", "moduleName": "entry" });
+                                Image.fillColor(Color.White);
+                                Image.width(30);
+                                Image.onClick(() => {
+                                    this.playState.playMode = 'random';
+                                });
+                            }, Image);
+                        });
+                    }
+                    else if (this.playState.playMode === 'random') {
+                        this.ifElseBranchUpdateFunction(1, () => {
+                            this.observeComponentCreation2((elmtId, isInitialRender) => {
+                                Image.create({ "id": 16777253, "type": 20000, params: [], "bundleName": "com.example.initial_test", "moduleName": "entry" });
+                                Image.fillColor(Color.White);
+                                Image.width(30);
+                                Image.onClick(() => {
+                                    this.playState.playMode = 'repeat';
+                                });
+                            }, Image);
+                        });
+                    }
+                    else if (this.playState.playMode === 'repeat') {
+                        this.ifElseBranchUpdateFunction(2, () => {
+                            this.observeComponentCreation2((elmtId, isInitialRender) => {
+                                Image.create({ "id": 16777254, "type": 20000, params: [], "bundleName": "com.example.initial_test", "moduleName": "entry" });
+                                Image.fillColor(Color.White);
+                                Image.width(30);
+                                Image.onClick(() => {
+                                    this.playState.playMode = 'auto';
+                                });
+                            }, Image);
+                        });
+                    }
+                    else {
+                        this.ifElseBranchUpdateFunction(3, () => {
+                        });
+                    }
+                }, If);
+                If.pop();
+                this.observeComponentCreation2((elmtId, isInitialRender) => {
+                    Image.create({ "id": 16777249, "type": 20000, params: [], "bundleName": "com.example.initial_test", "moduleName": "entry" });
+                    Image.fillColor(Color.White);
+                    Image.width(30);
+                    Image.onClick(() => {
+                        playerManager.prevPlay();
+                    });
+                }, Image);
+                this.observeComponentCreation2((elmtId, isInitialRender) => {
+                    // æ’­æ”¾æŒ‰é’®
+                    Image.create(this.playState.isPlay ? { "id": 16777247, "type": 20000, params: [], "bundleName": "com.example.initial_test", "moduleName": "entry" } : { "id": 16777248, "type": 20000, params: [], "bundleName": "com.example.initial_test", "moduleName": "entry" });
+                    // æ’­æ”¾æŒ‰é’®
+                    Image.fillColor(Color.White);
+                    // æ’­æ”¾æŒ‰é’®
+                    Image.width(50);
+                    // æ’­æ”¾æŒ‰é’®
+                    Image.onClick(() => {
+                        this.playState.isPlay ? playerManager.paused() : playerManager.singPlay(this.playState.playList[this.playState.playIndex]);
+                    });
+                }, Image);
+                this.observeComponentCreation2((elmtId, isInitialRender) => {
+                    // ä¸‹ä¸€é¦–
+                    Image.create({ "id": 16777246, "type": 20000, params: [], "bundleName": "com.example.initial_test", "moduleName": "entry" });
+                    // ä¸‹ä¸€é¦–
+                    Image.fillColor(Color.White);
+                    // ä¸‹ä¸€é¦–
+                    Image.width(30);
+                    // ä¸‹ä¸€é¦–
+                    Image.onClick(() => {
+                        playerManager.nextPlay();
+                    });
+                }, Image);
+                this.observeComponentCreation2((elmtId, isInitialRender) => {
+                    // æ’­æ”¾åˆ—è¡¨
+                    Image.create({ "id": 16777250, "type": 20000, params: [], "bundleName": "com.example.initial_test", "moduleName": "entry" });
+                    // æ’­æ”¾åˆ—è¡¨
+                    Image.fillColor(Color.White);
+                    // æ’­æ”¾åˆ—è¡¨
+                    Image.width(30);
+                    // æ’­æ”¾åˆ—è¡¨
+                    Image.onClick(() => {
+                        this.panelHeight = '50%';
+                        this.panelOpacity = 1;
+                    });
+                }, Image);
+                // åˆ‡æ¢
+                Row.pop();
+                // æ’­æ”¾
+                Column.pop();
+                // //   æ’­æ”¾ç•Œé¢
+                Column.pop();
+                // å†…å®¹
+                Column.pop();
+                // æ’­æ”¾
+                Stack.pop();
+                this.observeComponentCreation2((elmtId, isInitialRender) => {
+                    // åˆ—è¡¨
+                    Column.create();
+                    Context.animation({
+                        duration: 300
+                    });
+                    // åˆ—è¡¨
+                    Column.height(this.panelHeight);
+                    Context.animation(null);
+                    // åˆ—è¡¨
+                    Column.backgroundColor('#ff353333');
+                    // åˆ—è¡¨
+                    Column.opacity(this.panelOpacity);
+                    // åˆ—è¡¨
+                    Column.expandSafeArea([SafeAreaType.SYSTEM], [SafeAreaEdge.BOTTOM]);
+                }, Column);
+                this.observeComponentCreation2((elmtId, isInitialRender) => {
+                    Column.create();
+                    Column.width('100%');
+                    Column.layoutWeight(1);
+                    Column.onClick(() => {
+                        this.panelHeight = '0%';
+                        this.panelOpacity = 0;
+                    });
+                }, Column);
+                Column.pop();
+                this.observeComponentCreation2((elmtId, isInitialRender) => {
+                    Column.create();
+                    Column.height(400);
+                }, Column);
+                this.observeComponentCreation2((elmtId, isInitialRender) => {
+                    Row.create();
+                    Row.width('100%');
+                    Row.backgroundColor('#ff353333');
+                    Row.padding(8);
+                    Row.border({
+                        width: { bottom: 1 },
+                        color: '#12ec5c87'
+                    });
+                    Row.borderRadius({
+                        topLeft: 4,
+                        topRight: 4
+                    });
+                }, Row);
+                this.observeComponentCreation2((elmtId, isInitialRender) => {
+                    Row.create();
+                    Row.width(50);
+                    Row.aspectRatio(1);
+                    Row.justifyContent(FlexAlign.Center);
+                }, Row);
+                this.observeComponentCreation2((elmtId, isInitialRender) => {
+                    Image.create({ "id": 16777248, "type": 20000, params: [], "bundleName": "com.example.initial_test", "moduleName": "entry" });
+                    Image.width(20);
+                    Image.fillColor('#ff5186');
+                }, Image);
+                Row.pop();
+                this.observeComponentCreation2((elmtId, isInitialRender) => {
+                    Row.create({ space: 8 });
+                    Row.layoutWeight(1);
+                }, Row);
+                this.observeComponentCreation2((elmtId, isInitialRender) => {
+                    Text.create(`æ’­æ”¾åˆ—è¡¨ (${this.playState.playList.length})`);
+                    Text.fontColor(Color.White);
+                    Text.fontSize(14);
+                }, Text);
+                Text.pop();
+                Row.pop();
+                this.observeComponentCreation2((elmtId, isInitialRender) => {
+                    Image.create({ "id": 16777242, "type": 20000, params: [], "bundleName": "com.example.initial_test", "moduleName": "entry" });
+                    Image.fillColor('#ffa49a9a');
+                    Image.width(24);
+                    Image.height(24);
+                    Image.margin({ right: 16 });
+                    Image.onClick(() => {
+                        this.panelHeight = '0%';
+                        this.panelOpacity = 0;
+                    });
+                }, Image);
+                Row.pop();
+                this.observeComponentCreation2((elmtId, isInitialRender) => {
+                    // æ’­æ”¾åˆ—è¡¨
+                    List.create();
+                    // æ’­æ”¾åˆ—è¡¨
+                    List.layoutWeight(1);
+                    // æ’­æ”¾åˆ—è¡¨
+                    List.backgroundColor('#ff353333');
+                }, List);
+                this.observeComponentCreation2((elmtId, isInitialRender) => {
+                    ForEach.create();
+                    const forEachItemGenFunction = (_item, index) => {
+                        const item = _item;
+                        {
+                            const itemCreation = (elmtId, isInitialRender) => {
+                                ViewStackProcessor.StartGetAccessRecordingFor(elmtId);
+                                itemCreation2(elmtId, isInitialRender);
+                                if (!isInitialRender) {
+                                    ListItem.pop();
+                                }
+                                ViewStackProcessor.StopGetAccessRecording();
+                            };
+                            const itemCreation2 = (elmtId, isInitialRender) => {
+                                ListItem.create(deepRenderFunction, true);
+                                ListItem.swipeAction({
+                                    end: this.deleteButton.bind(this, index)
+                                });
+                                ListItem.border({
+                                    width: { bottom: 1 },
+                                    color: '#12ec5c87'
+                                });
+                            };
+                            const deepRenderFunction = (elmtId, isInitialRender) => {
+                                itemCreation(elmtId, isInitialRender);
+                                this.observeComponentCreation2((elmtId, isInitialRender) => {
+                                    Row.create();
+                                    Row.alignItems(VerticalAlign.Center);
+                                    Row.onClick(() => {
+                                        playerManager.singPlay(item);
+                                    });
+                                }, Row);
+                                this.observeComponentCreation2((elmtId, isInitialRender) => {
+                                    Row.create();
+                                    Row.width(50);
+                                    Row.aspectRatio(1);
+                                    Row.justifyContent(FlexAlign.Center);
+                                }, Row);
+                                this.observeComponentCreation2((elmtId, isInitialRender) => {
+                                    Text.create((index + 1).toString());
+                                    Text.fontColor('#ffa49a9a');
+                                }, Text);
+                                Text.pop();
+                                Row.pop();
+                                this.observeComponentCreation2((elmtId, isInitialRender) => {
+                                    // åˆ—è¡¨
+                                    Row.create({ space: 10 });
+                                    // åˆ—è¡¨
+                                    Row.layoutWeight(1);
+                                }, Row);
+                                this.observeComponentCreation2((elmtId, isInitialRender) => {
+                                    Column.create();
+                                    Column.layoutWeight(1);
+                                    Column.alignItems(HorizontalAlign.Start);
+                                    Column.justifyContent(FlexAlign.Center);
+                                }, Column);
+                                this.observeComponentCreation2((elmtId, isInitialRender) => {
+                                    Text.create(item.name);
+                                    Text.fontSize(14);
+                                    Text.fontColor('#ffa49a9a');
+                                }, Text);
+                                Text.pop();
+                                this.observeComponentCreation2((elmtId, isInitialRender) => {
+                                    Text.create(item.author);
+                                    Text.fontSize(12);
+                                    Text.fontColor(Color.Gray);
+                                }, Text);
+                                Text.pop();
+                                Column.pop();
+                                // åˆ—è¡¨
+                                Row.pop();
+                                this.observeComponentCreation2((elmtId, isInitialRender) => {
+                                    Image.create({ "id": 16777238, "type": 20000, params: [], "bundleName": "com.example.initial_test", "moduleName": "entry" });
+                                    Image.width(24);
+                                    Image.height(24);
+                                    Image.margin({ right: 16 });
+                                    Image.fillColor(Color.Gray);
+                                }, Image);
+                                Row.pop();
+                                ListItem.pop();
+                            };
+                            this.observeComponentCreation2(itemCreation2, ListItem);
+                            ListItem.pop();
+                        }
+                    };
+                    this.forEachUpdateFunction(elmtId, this.playState.playList, forEachItemGenFunction, undefined, true, false);
+                }, ForEach);
+                ForEach.pop();
+                // æ’­æ”¾åˆ—è¡¨
+                List.pop();
+                Column.pop();
+                // åˆ—è¡¨
+                Column.pop();
+                Stack.pop();
+            }, { moduleName: "entry", pagePath: "entry/src/main/ets/pages/Play" });
+            NavDestination.onReady((context) => {
+                this.pathStack = context.pathStack;
+            });
+            NavDestination.hideTitleBar(true);
+        }, NavDestination);
+        NavDestination.pop();
+    }
+    rerender() {
+        this.updateDirtyElements();
+    }
+}
+__decorate([
+    Local
+], Play.prototype, "panelHeight", void 0);
+__decorate([
+    Local
+], Play.prototype, "panelOpacity", void 0);
+__decorate([
+    Local
+], Play.prototype, "playState", void 0);
+(function () {
+    if (typeof NavigationBuilderRegister === "function") {
+        NavigationBuilderRegister("Play", wrapBuilder(PlayBuilder));
+    }
+})();
+//# sourceMappingURL=Play.js.mapÂ“ÙHD:\DevEco_projects\initial_test\entry\src\main\ets\models\gloalMusic.etsÙ= hvigor_ignore_D:_OpenHarmony_SDK_12_ets_kits_@kit.ArkUI.d.tsÙLD:\DevEco_projects\initial_test\entry\src\main\ets\utils\AvPlayerManager.etsÙAD:\DevEco_projects\initial_test\entry\src\main\ets\pages\Play.etsÔrBšªmoduleName±isLocalDependency¯isNodeEntryFile§pkgPath±belongProjectPath§pkgNameªpkgVersion±dependencyPkgInfo°belongModulePath¯hostModulesInfo¥entryÃÂÙ%D:\DevEco_projects\initial_test\entry¿D:\DevEco_projects\initial_test¥entry¥1.0.0Ô  Ù%D:\DevEco_projects\initial_test\entryÃÚDÐimport { GlobalMusic } from "../models/gloalMusic"
+import { SongItemType } from "../models/music"
+import { AppStorageV2 } from "@kit.ArkUI"
+import { playerManager } from "../utils/AvPlayerManager"
+
+// è·³è½¬é¡µé¢å…¥å£å‡½æ•°
+@Builder
+export function PlayBuilder() {
+  Play()
+}
+
+@ComponentV2
+struct Play {
+  @Local panelHeight: string = '0%'
+  @Local panelOpacity: number = 0
+  pathStack : NavPathStack = new NavPathStack();
+
+  songs: SongItemType[] = [
+    {
+      img: 'http://yjy-teach-oss.oss-cn-beijing.aliyuncs.com/HeimaCloudMusic/0.jpg',
+      name: 'ç›´åˆ°ä¸–ç•Œçš„å°½å¤´',
+      author: 'WANDS',
+      url: 'http://yjy-teach-oss.oss-cn-beijing.aliyuncs.com/HeimaCloudMusic/0.m4a',
+      id: '0000'
+    },
+    {
+      img: 'http://yjy-teach-oss.oss-cn-beijing.aliyuncs.com/HeimaCloudMusic/1.jpg',
+      name: 'ç”»',
+      author: 'èµµç£Š',
+      url: 'http://yjy-teach-oss.oss-cn-beijing.aliyuncs.com/HeimaCloudMusic/1.mp3',
+      id: '0001'
+    },
+    {
+      img: 'http://yjy-teach-oss.oss-cn-beijing.aliyuncs.com/HeimaCloudMusic/2.jpg',
+      name: 'Sweet Dreams',
+      author: 'TPaul Sax / Eurythmics',
+      url: 'http://yjy-teach-oss.oss-cn-beijing.aliyuncs.com/HeimaCloudMusic/2.mp3',
+      id: '0002'
+    },
+    {
+      img: 'http://yjy-teach-oss.oss-cn-beijing.aliyuncs.com/HeimaCloudMusic/3.jpg',
+      name: 'å¥¢é¦™å¤«äºº',
+      author: 'å‡¤å‡°ä¼ å¥‡',
+      url: 'http://yjy-teach-oss.oss-cn-beijing.aliyuncs.com/HeimaCloudMusic/3.m4a',
+      id: '0003'
+    },
+    {
+      img: 'http://yjy-teach-oss.oss-cn-beijing.aliyuncs.com/HeimaCloudMusic/4.jpg',
+      name: 'ç©ºå¿ƒ',
+      author: 'å…‰æ³½',
+      url: 'http://yjy-teach-oss.oss-cn-beijing.aliyuncs.com/HeimaCloudMusic/4.mp3',
+      id: '0004'
+    },
+    {
+      img: 'http://yjy-teach-oss.oss-cn-beijing.aliyuncs.com/HeimaCloudMusic/5.jpg',
+      name: 'åè½¬åœ°çƒ',
+      author: 'æ½˜çŽ®æŸ',
+      url: 'http://yjy-teach-oss.oss-cn-beijing.aliyuncs.com/HeimaCloudMusic/5.mp3',
+      id: '0005'
+    },
+    {
+      img: 'http://yjy-teach-oss.oss-cn-beijing.aliyuncs.com/HeimaCloudMusic/6.jpg',
+      name: 'No.9',
+      author: 'T-ara',
+      url: 'http://yjy-teach-oss.oss-cn-beijing.aliyuncs.com/HeimaCloudMusic/6.m4a',
+      id: '0006'
+    },
+    {
+      img: 'http://yjy-teach-oss.oss-cn-beijing.aliyuncs.com/HeimaCloudMusic/7.jpg',
+      name: 'å­¤ç‹¬',
+      author: 'G.E.M.é‚“ç´«æ£‹',
+      url: 'http://yjy-teach-oss.oss-cn-beijing.aliyuncs.com/HeimaCloudMusic/7.m4a',
+      id: '0007'
+    },
+
+    {
+      img: 'http://yjy-teach-oss.oss-cn-beijing.aliyuncs.com/HeimaCloudMusic/8.jpg',
+      name: 'Lose Control',
+      author: 'Hedley',
+      url: 'http://yjy-teach-oss.oss-cn-beijing.aliyuncs.com/HeimaCloudMusic/8.m4a',
+      id: '0008'
+    },
+    {
+      img: 'http://yjy-teach-oss.oss-cn-beijing.aliyuncs.com/HeimaCloudMusic/9.jpg',
+      name: 'å€©å¥³å¹½é­‚',
+      author: 'å¼ å›½è£',
+      url: 'http://yjy-teach-oss.oss-cn-beijing.aliyuncs.com/HeimaCloudMusic/9.m4a',
+      id: '0009'
+    },
+    {
+      img: 'http://yjy-teach-oss.oss-cn-beijing.aliyuncs.com/HeimaCloudMusic/10.jpg',
+      name: 'åŒ—äº¬åŒ—äº¬',
+      author: 'æ±ªå³°',
+      url: 'http://yjy-teach-oss.oss-cn-beijing.aliyuncs.com/HeimaCloudMusic/10.m4a',
+      id: '0010'
+    },
+    {
+      img: 'http://yjy-teach-oss.oss-cn-beijing.aliyuncs.com/HeimaCloudMusic/11.jpg',
+      name: 'è‹¦ç¬‘',
+      author: 'æ±ªè‹æ³·',
+      url: 'http://yjy-teach-oss.oss-cn-beijing.aliyuncs.com/HeimaCloudMusic/11.mp3',
+      id: '0011'
+    },
+    {
+      img: 'http://yjy-teach-oss.oss-cn-beijing.aliyuncs.com/HeimaCloudMusic/12.jpg',
+      name: 'ä¸€ç”Ÿæ‰€çˆ±',
+      author: 'å¢å† å»· / èŽ«æ–‡è”š',
+      url: 'http://yjy-teach-oss.oss-cn-beijing.aliyuncs.com/HeimaCloudMusic/12.m4a',
+      id: '0012'
+    },
+    {
+      img: 'http://yjy-teach-oss.oss-cn-beijing.aliyuncs.com/HeimaCloudMusic/13.jpg',
+      name: 'æœˆåŠå°å¤œæ›²',
+      author: 'æŽå…‹å‹¤',
+      url: 'http://yjy-teach-oss.oss-cn-beijing.aliyuncs.com/HeimaCloudMusic/13.mp3',
+      id: '0013'
+    },
+    {
+      img: 'http://yjy-teach-oss.oss-cn-beijing.aliyuncs.com/HeimaCloudMusic/14.jpg',
+      name: 'Rolling in the Deep',
+      author: 'Adele',
+      url: 'http://yjy-teach-oss.oss-cn-beijing.aliyuncs.com/HeimaCloudMusic/14.m4a',
+      id: '0014'
+    },
+    {
+      img: 'http://yjy-teach-oss.oss-cn-beijing.aliyuncs.com/HeimaCloudMusic/15.jpg',
+      name: 'æµ·é˜”å¤©ç©º',
+      author: 'Beyond',
+      url: 'http://yjy-teach-oss.oss-cn-beijing.aliyuncs.com/HeimaCloudMusic/15.m4a',
+      id: '0015'
+    }
+  ]
+  // å½“å‰æ’­æ”¾çš„æ­Œæ›²
+  @Local
+  playState:GlobalMusic=AppStorageV2.connect(GlobalMusic,'SONG_KEY',()=>new GlobalMusic())!
+
+  @Builder
+  deleteButton(index: number) {
+    Button('åˆ é™¤')
+      .backgroundColor('#ec5c87')
+      .fontColor('#fff')
+      .width(80)
+      .height('100%')
+      .type(ButtonType.Normal)
+      .onClick(()=>{
+        playerManager.removeSong(index)
+        this.pathStack.pop()
+      })
+  }
+
+  number2time(number: number) {
+    // æ¯«ç§’ â†’ ç§’ â†’ åˆ†+ç§’; å…ˆåˆ¤æ–­æ˜¯å¦å¤§äºŽ1åˆ†é’Ÿ
+    if (number > 60 * 1000) {
+      const s = Math.floor(number/1000%60)
+      const m = Math.floor(number/1000/60)
+      const second = s.toString().padStart(2, '0')
+      const minute = m.toString().padStart(2, '0')
+      return minute + ':' + second
+    } else {
+      const s = Math.floor(number/1000%60)
+      const second = s.toString().padStart(2, '0')
+      return '00:' + second
+    }
+  }
+
+  build() {
+    NavDestination() {
+      Stack({ alignContent: Alignment.Bottom }) {
+        // æ’­æ”¾
+        Stack() {
+          // å˜è‰²èƒŒæ™¯
+          Image(this.playState.img)
+            .width('100%')
+            .height('100%')
+            .blur(1000)
+            .expandSafeArea([SafeAreaType.SYSTEM], [SafeAreaEdge.TOP, SafeAreaEdge.BOTTOM])
+
+          // å†…å®¹
+          Column() {
+            // //   æ’­æ”¾ç•Œé¢
+            Column() {
+              // å›¾ç‰‡
+              Stack({ alignContent: Alignment.Top }) {
+                Row() {
+                  Row() {
+                    Image(this.playState.img)
+                      .width('70%')
+                      .borderRadius(400)
+                  }
+                  .backgroundImage($r('app.media.ic_cd'))
+                  .backgroundImageSize(ImageSize.Cover)
+                  .justifyContent(FlexAlign.Center)
+                  .width('100%')
+                  .borderRadius(400)
+                  .clip(true)
+                  .aspectRatio(1)
+                }
+                .margin({
+                  top: 50
+                })
+                .width('90%')
+                .aspectRatio(1)
+                .justifyContent(FlexAlign.Center)
+                .padding(24)
+                // å”±é’ˆ
+                Image($r('app.media.ic_stylus'))
+                  .width(200)
+                  .aspectRatio(1)
+                  .rotate({
+                    angle: -55,
+                    centerX: 100,
+                    centerY: 30
+                  })
+                  .animation({
+                    duration: 500
+                  })
+              }
+              // æ­Œæ›²ä¿¡æ¯
+              Stack() {
+                // ç¬¬ä¸€ä¸ª
+                Column({ space: 8 }) {
+                  Text(this.playState.name)
+                    .fontSize(28)
+                    .fontWeight(FontWeight.Bold)
+                    .fontColor('#4bb0c4')
+                  Text(this.playState.author)
+                    .fontSize(18)
+                    .fontColor('#4bb0c4')
+                }
+                .layoutWeight(1)
+                .justifyContent(FlexAlign.Center)
+                .zIndex(1)
+                // ç¬¬äºŒä¸ª
+                Column({ space: 8 }) {
+                  Text(this.playState.name)
+                    .fontSize(28)
+                    .fontWeight(FontWeight.Bold)
+                    .fontColor('#ec5c87')
+                  Text(this.playState.author)
+                    .fontSize(18)
+                    .fontColor('#ec5c87')
+                }
+                .layoutWeight(1)
+                .justifyContent(FlexAlign.Center)
+                .zIndex(2)
+                // ç¬¬ä¸‰ä¸ª
+                Column({ space: 8 }) {
+                  Text(this.playState.name)
+                    .fontSize(28)
+                    .fontWeight(FontWeight.Bold)
+                    .fontColor(Color.White)
+                  Text(this.playState.author)
+                    .fontSize(18)
+                    .fontColor(Color.White)
+                }
+                .layoutWeight(1)
+                .justifyContent(FlexAlign.Center)
+                .zIndex(3)
+              }
+              .layoutWeight(1)
+              // æ“ä½œ
+              Row() {
+                Badge({ value: '99+', style: { badgeSize: 12, badgeColor: '#45CCCCCC' } }) {
+                  Image($r("app.media.ic_like"))
+                    .fillColor(Color.White)
+                    .width(24)
+                }
+
+                Badge({ value: '10W', style: { badgeSize: 12, badgeColor: '#45cccccc' } }) {
+                  Image($r("app.media.ic_comment_o"))
+                    .fillColor(Color.White)
+                    .width(18)
+                }
+
+                Badge({ value: 'hot', style: { badgeSize: 12, badgeColor: '#a8ff3131' } }) {
+                  Image($r("app.media.ic_bells_o"))
+                    .fillColor(Color.White)
+                    .width(24)
+                }
+
+                Badge({ value: 'vip', style: { badgeSize: 12, badgeColor: '#b7efd371' } }) {
+                  Image($r("app.media.ic_download_o"))
+                    .fillColor(Color.White)
+                    .width(24)
+                }
+              }
+              .width('100%')
+              .justifyContent(FlexAlign.SpaceAround)
+              // æ’­æ”¾
+              Column() {
+                // è¿›åº¦æ¡
+                Row({ space: 4 }) {
+                  Text(this.number2time(this.playState.time))
+                    .fontSize(12)
+                    .fontColor(Color.White)
+                  Slider({
+                    value: this.playState.time,
+                    min: 0,
+                    max: this.playState.duration
+                  })
+                    .layoutWeight(1)
+                    .blockColor(Color.White)
+                    .selectedColor(Color.White)
+                    .trackColor('#ccc5c5c5')
+                    .trackThickness(2)
+                    .onChange((value) => {
+                      playerManager.seekPlay(value)
+                    })
+                  Text(this.number2time(this.playState.duration))
+                    .fontSize(12)
+                    .fontColor(Color.White)
+                }
+                .width('100%')
+                .padding(24)
+                // åˆ‡æ¢
+                Row() {
+                  if(this.playState.playMode==='auto'){
+                    Image($r('app.media.ic_auto'))
+                      .fillColor(Color.White)
+                      .width(30)
+                      .onClick(()=>{
+                        this.playState.playMode='random'
+                      })
+                  }else if(this.playState.playMode==='random'){
+                    Image($r('app.media.ic_random'))
+                      .fillColor(Color.White)
+                      .width(30)
+                      .onClick(()=>{
+                        this.playState.playMode='repeat'
+                      })
+                  }else if(this.playState.playMode==='repeat'){
+                    Image($r('app.media.ic_repeat'))
+                      .fillColor(Color.White)
+                      .width(30)
+                      .onClick(()=>{
+                        this.playState.playMode='auto'
+                      })
+                  }
+
+                  Image($r("app.media.ic_prev"))
+                    .fillColor(Color.White)
+                    .width(30)
+                    .onClick(()=>{
+                      playerManager.prevPlay()
+                    })
+                  // æ’­æ”¾æŒ‰é’®
+                  Image(this.playState.isPlay?$r('app.media.ic_paused'):$r('app.media.ic_play'))
+                    .fillColor(Color.White)
+                    .width(50)
+                    .onClick(()=>{
+                      this.playState.isPlay?playerManager.paused():playerManager.singPlay(this.playState.playList[this.playState.playIndex])
+                    })
+                  // ä¸‹ä¸€é¦–
+                  Image($r('app.media.ic_next'))
+                    .fillColor(Color.White)
+                    .width(30)
+                    .onClick(()=>{
+                      playerManager.nextPlay()
+                    })
+                  // æ’­æ”¾åˆ—è¡¨
+                  Image($r('app.media.ic_song_list'))
+                    .fillColor(Color.White)
+                    .width(30)
+                    .onClick(() => {
+                      this.panelHeight = '50%'
+                      this.panelOpacity = 1
+                    })
+                }
+                .width('100%')
+                .padding({
+                  bottom: 24
+                })
+                .justifyContent(FlexAlign.SpaceAround)
+              }
+              .width('100%')
+            }
+            .layoutWeight(1)
+            .width('100%')
+          }
+        }
+        .width('100%')
+        .height('100%')
+        .backgroundColor(Color.Transparent)
+
+
+        // åˆ—è¡¨
+        Column() {
+          Column() {
+
+          }
+          .width('100%')
+          .layoutWeight(1)
+          .onClick(() => {
+            this.panelHeight = '0%'
+            this.panelOpacity = 0
+          })
+
+          Column() {
+            Row() {
+              Row() {
+                Image($r("app.media.ic_play"))
+                  .width(20)
+                  .fillColor('#ff5186')
+              }
+              .width(50)
+              .aspectRatio(1)
+              .justifyContent(FlexAlign.Center)
+
+              Row({ space: 8 }) {
+                Text(`æ’­æ”¾åˆ—è¡¨ (${this.playState.playList.length})`)
+                  .fontColor(Color.White)
+                  .fontSize(14)
+              }
+              .layoutWeight(1)
+
+              Image($r('app.media.ic_close'))
+                .fillColor('#ffa49a9a')
+                .width(24)
+                .height(24)
+                .margin({ right: 16 })
+                .onClick(() => {
+                  this.panelHeight = '0%'
+                  this.panelOpacity = 0
+                })
+            }
+            .width('100%')
+            .backgroundColor('#ff353333')
+            .padding(8)
+            .border({
+              width: { bottom: 1 },
+              color: '#12ec5c87'
+            })
+            .borderRadius({
+              topLeft: 4,
+              topRight: 4
+            })
+
+            // æ’­æ”¾åˆ—è¡¨
+            List() {
+              ForEach(this.playState.playList, (item: SongItemType, index: number) => {
+                ListItem() {
+                  Row() {
+                    Row() {
+                      Text((index + 1).toString())
+                        .fontColor('#ffa49a9a')
+                    }
+                    .width(50)
+                    .aspectRatio(1)
+                    .justifyContent(FlexAlign.Center)
+
+                    // åˆ—è¡¨
+                    Row({ space: 10 }) {
+                      Column() {
+                        Text(item.name)
+                          .fontSize(14)
+                          .fontColor('#ffa49a9a')
+                        Text(item.author)
+                          .fontSize(12)
+                          .fontColor( Color.Gray)
+                      }
+                      .layoutWeight(1)
+                      .alignItems(HorizontalAlign.Start)
+                      .justifyContent(FlexAlign.Center)
+                    }
+                    .layoutWeight(1)
+
+                    Image($r('app.media.ic_more'))
+                      .width(24)
+                      .height(24)
+                      .margin({ right: 16 })
+                      .fillColor(Color.Gray)
+                  }
+                  .alignItems(VerticalAlign.Center)
+                  .onClick(()=>{
+                    playerManager.singPlay(item)
+                  })
+                }
+                .swipeAction({
+                  end: this.deleteButton(index)
+                })
+                .border({
+                  width: { bottom: 1 },
+                  color: '#12ec5c87'
+                })
+              })
+            }
+            .layoutWeight(1)
+            .backgroundColor('#ff353333')
+
+          }
+          .height(400)
+        }
+        .height(this.panelHeight)
+        // .height('100%')
+        .animation({
+          duration: 300
+        })
+        .backgroundColor('#ff353333')
+        .opacity(this.panelOpacity)
+        .expandSafeArea([SafeAreaType.SYSTEM], [SafeAreaEdge.BOTTOM])
+
+
+      }
+      .width('100%')
+      .height('100%')
+      .backgroundColor(Color.Transparent)
+
+    }
+    .onReady((context: NavDestinationContext) => {
+      this.pathStack = context.pathStack
+    })
+    .hideTitleBar(true)  // éšè—æ ‡é¢˜æ 
+  }
+}ÀÔrC“ª@kit.ArkUI¸../utils/AvPlayerManager´../models/gloalMusicÔrD—ªassertions¨external¢id¤meta±moduleSideEffectsªresolvedByµsyntheticNamedExportsAÃÙ= hvigor_ignore_D:_OpenHarmony_SDK_12_ets_kits_@kit.ArkUI.d.tsÔrE‘¯hostModulesInfo”ÔrF’²hostDependencyName®hostModuleNameª@kit.ArkUI¥entryFª@kit.ArkUI¥entryFª@kit.ArkUI¥entryFª@kit.ArkUI¥entryÃªoh-resolveÂDAÂÙLD:\DevEco_projects\initial_test\entry\src\main\ets\utils\AvPlayerManager.etsAÃªoh-resolveÂDAÂÙHD:\DevEco_projects\initial_test\entry\src\main\ets\models\gloalMusic.etsAÃªoh-resolveÂ’ÔrG–§version¤fileªsourceRoot§sources¥names¨mappings§Play.js ‘¨Play.etsÜú˜”    ”  ”	  	”  ”  ”  ”2  2”3  2˜”   ” ”	 	” ” ” ”) )”* )˜”   ” ”	 	” ” ” ”8 8”9 8’”   ” ””   ” ” ” ’”( ”, ‘” 	’” ”
+ ‘”  ’” ” #’”  ” !”” ” !”) -”+ /‘” ‘” ”” ” 	” ”Ì] ÌS”” ” 
+” ” ”” ” ” ” ”” ” 	” ”Ì] ÌS”” ” ” 
+” ‘” ‘” ”” ” 	” ”Ì] ÌS”” ” 
+” ” ”” ” ” ” ”” ” 	” ”Ì] ÌS”” ” ” 
+” ‘” ‘”  ”” !” !	” !”Ì] !ÌS”” "” "
+” "”$ "”” #” #” #”0 #&”” $” $	” $”Ì] $ÌS”” %” %” %
+” %‘” &‘” '”” (” (	” (”Ì] (ÌS”” )” )
+” )” )”” *” *” *” *”” +” +	” +”Ì] +ÌS”” ,” ,” ,
+” ,‘” -‘” .”” /” /	” /”Ì] /ÌS”” 0” 0
+” 0” 0”” 1” 1” 1” 1”” 2” 2	” 2”Ì] 2ÌS”” 3” 3” 3
+” 3‘” 4‘” 5”” 6” 6	” 6”Ì] 6ÌS”” 7” 7
+” 7” 7”” 8” 8” 8” 8”” 9” 9	” 9”Ì] 9ÌS”” :” :” :
+” :‘” ;‘” <”” =” =	” =”Ì] =ÌS”” >” >
+” >” >”” ?” ?” ?” ?”” Ì@” Ì@	” Ì@”Ì] Ì@ÌS”” ÌA” ÌA” ÌA
+” ÌA‘” ÌB‘” ÌC”” ÌD” ÌD	” ÌD”Ì] ÌDÌS”” ÌE” ÌE
+” ÌE” ÌE”” ÌF” ÌF” ÌF”# ÌF”” ÌG” ÌG	” ÌG”Ì] ÌGÌS”” ÌH” ÌH” ÌH
+” ÌH‘” ÌI‘” ÌK”” ÌL” ÌL	” ÌL”Ì] ÌLÌS”” ÌM” ÌM
+” ÌM”$ ÌM”” ÌN” ÌN” ÌN”  ÌN”” ÌO” ÌO	” ÌO”Ì] ÌOÌS”” ÌP” ÌP” ÌP
+” ÌP‘” ÌQ‘” ÌR”” ÌS” ÌS	” ÌS”Ì] ÌSÌS”” ÌT” ÌT
+” ÌT” ÌT”” ÌU” ÌU” ÌU” ÌU”” ÌV” ÌV	” ÌV”Ì] ÌVÌS”” ÌW” ÌW” ÌW
+” ÌW‘” ÌX‘” ÌY”” ÌZ” ÌZ	” ÌZ”Ì^ ÌZÌT”” Ì[” Ì[
+” Ì[” Ì[”” Ì\” Ì\” Ì\” Ì\”” Ì]” Ì]	” Ì]”Ì^ Ì]ÌT”” Ì^” Ì^” Ì^
+” Ì^‘” Ì_‘” Ì`”” Ìa” Ìa	” Ìa”Ì^ ÌaÌT”” Ìb” Ìb
+” Ìb” Ìb”” Ìc” Ìc” Ìc” Ìc”” Ìd” Ìd	” Ìd”Ì^ ÌdÌT”” Ìe” Ìe” Ìe
+” Ìe‘” Ìf‘” Ìg”” Ìh” Ìh	” Ìh”Ì^ ÌhÌT”” Ìi” Ìi
+” Ìi” Ìi”” Ìj” Ìj” Ìj”# Ìj”” Ìk” Ìk	” Ìk”Ì^ ÌkÌT”” Ìl” Ìl” Ìl
+” Ìl‘” Ìm‘” Ìn”” Ìo” Ìo	” Ìo”Ì^ ÌoÌT”” Ìp” Ìp
+” Ìp” Ìp”” Ìq” Ìq” Ìq” Ìq”” Ìr” Ìr	” Ìr”Ì^ ÌrÌT”” Ìs” Ìs” Ìs
+” Ìs‘” Ìt‘” Ìu”” Ìv” Ìv	” Ìv”Ì^ ÌvÌT”” Ìw” Ìw
+” Ìw”+ Ìw!”” Ìx” Ìx” Ìx” Ìx”” Ìy” Ìy	” Ìy”Ì^ ÌyÌT”” Ìz” Ìz” Ìz
+” Ìz‘” Ì{‘” Ì|”” Ì}” Ì}	” Ì}”Ì^ Ì}ÌT”” Ì~” Ì~
+” Ì~” Ì~”” Ì” Ì” Ì”  Ì”” Ì€” Ì€	” Ì€”Ì^ Ì€ÌT”” Ì” Ì” Ì
+” Ì‘” Ì‚‘”	 ÌƒÜ ” Ì†”% Ì†$”& Ì†%”- Ì†,”. Ì†-”9 Ì†8”; Ì†9”ÌE Ì†ÌC”ÌG Ì†ÌD”ÌJ Ì†ÌF”ÌL Ì†ÌH”ÌM Ì†ÌH”ÌQ Ì†ÌL”Ì\ Ì†ÌW”Ì^ Ì†ÌY”Ì_ Ì†Ì[‘” 	”” Ì‰” Ì‰” Ì‰” Ì‰”” ÌŠ” ÌŠ
+”# ÌŠ”' ÌŠ–” ÌŠ” ÌŠ
+” Ì‹”" Ì‹”# Ì‹”, Ì‹ –” ÌŠ” ÌŠ
+” ÌŒ” ÌŒ” ÌŒ”# ÌŒ–” ÌŠ” ÌŠ
+” Ì” Ì” Ì” Ì–” ÌŠ” ÌŠ
+” ÌŽ” ÌŽ” ÌŽ”  ÌŽ˜” ÌŠ” ÌŠ
+” Ì” Ì” Ì”" Ì”# Ì”) Ì—” ÌŠ” ÌŠ
+” Ì” Ì” Ì” Ì”  Ì˜” Ì‘” Ì‘” Ì‘”( Ì‘ ”) Ì‘!”. Ì‘&”/ Ì‘'”0 Ì‘'˜” Ì’” Ì’” Ì’” Ì’” Ì’”" Ì’”$ Ì’”% Ì’’” Ì“” Ì“’” ÌŠ” ÌŠ
+‘” Ì””” Ì–” Ì–” Ì–” Ì–’” Ì—”# Ì—˜” Ì˜” Ì˜” Ì˜” Ì˜” Ì˜” Ì˜” Ì˜”  Ì˜Ÿ” Ì™” Ì™” Ì™” Ì™” Ì™” Ì™”  Ì™”! Ì™”' Ì™!”* Ì™"”. Ì™&”1 Ì™'”3 Ì™)”4 Ì™*”5 Ì™*Ÿ” Ìš” Ìš” Ìš” Ìš” Ìš” Ìš”  Ìš”! Ìš”' Ìš!”* Ìš"”. Ìš&”1 Ìš'”3 Ìš)”4 Ìš*”5 Ìš*Ü ” Ì›” Ì›” Ì›” Ì›” Ì›” Ì›”% Ì›”' Ì›!”( Ì›"”0 Ì›*”1 Ì›+”2 Ì›,”4 Ì›.”7 Ì›1”8 Ì›2”9 Ì›2Ü ” Ìœ” Ìœ” Ìœ” Ìœ” Ìœ” Ìœ”% Ìœ”' Ìœ!”( Ìœ"”0 Ìœ*”1 Ìœ+”2 Ìœ,”4 Ìœ.”7 Ìœ1”8 Ìœ2”9 Ìœ2˜” Ì” Ì” Ì” Ì” Ì”" Ì”( Ì"”) Ì"‘”	 Ìž‘” ÌžŸ” ÌŸ” ÌŸ” ÌŸ” ÌŸ” ÌŸ” ÌŸ”  ÌŸ”! ÌŸ”' ÌŸ!”* ÌŸ"”. ÌŸ&”1 ÌŸ'”3 ÌŸ)”4 ÌŸ*”5 ÌŸ*Ü ” Ì ” Ì ” Ì ” Ì ” Ì ” Ì ”% Ì ”' Ì !”( Ì "”0 Ì *”1 Ì +”2 Ì ,”4 Ì .”7 Ì 1”8 Ì 2”9 Ì 2–” Ì¡” Ì¡” Ì¡” Ì¡”! Ì¡”" Ì¡‘”	 Ì¢’” Ì£” Ì£‘” Ì¥š” Ì§” Ì§”! Ì§”# Ì§”/ Ì§”1 Ì§”: Ì§%”; Ì§&”ÌA Ì§,”ÌC Ì§.–” Ì§” Ì§” Í÷” Í÷”  Í÷”& Í÷–” Ì§” Ì§” Íø”  Íø”! Íø”' Íø˜” Ì§” Ì§” Íù”) Íù”* Íù”/ Íù”0 Íù”; Íù(’” Ì¨” Ì¨’” Ì©” Ì©’” Ì¨” Ì¨–” Ì©” Ì©” Í|	” Í|”  Í|”& Í|’” Ì¨” Ì¨–” Ì©” Ì©” Í}	”  Í}”! Í}”' Í}’” Ì¨” Ì¨˜” Ì©” Ì©” Í~	”) Í~”* Í~”/ Í~”0 Í~”; Í~*’” Ìª
+” Ìª˜” Ì«
+” Ì«”! Ì«”% Ì«”& Ì«”/ Ì«”0 Ì«”3 Ì«"’” Ìª
+” Ìª–” Ì«
+” Ì«” Ì¬” Ì¬”  Ì¬”& Ì¬’” Ìª
+” Ìª–” Ì«
+” Ì«” Ì­”  Ì­”! Ì­”' Ì­’” Ìª
+” Ìª–” Ì«
+” Ì«” Ì®” Ì®” Ì®”# Ì®’” Ìª
+” ÌªÜ ” Ì«
+” Ì«” Ì¯”( Ì¯”) Ì¯”* Ì¯”6 Ì¯)”7 Ì¯*”= Ì¯0”> Ì¯1”Ì@ Ì¯3”ÌA Ì¯4”ÌM Ì¯Ì@”ÌN Ì¯ÌA”ÌQ Ì¯ÌD”ÌS Ì¯ÌF”Ì_ Ì¯ÌR”Ì` Ì¯ÌS”Ìf Ì¯ÌY”Ìg Ì¯ÌZ’” Ì±
+” Ì±’” Ì²
+” Ì²’” Ì³”  Ì³’” Ì´” Ì´’” Ì³”  Ì³–” Ì´” Ì´” Íx”' Íx”( Íx”) Íx’” Ì³”  Ì³–” Ì´” Ì´” Íy”  Íy”! Íy”' Íy’” Ìµ” Ìµš” Ì¶” Ì¶”! Ì¶”# Ì¶”/ Ì¶"”1 Ì¶$”: Ì¶-”; Ì¶.”> Ì¶1”Ì@ Ì¶3’” Ì·” Ì·•” Ì·” Ì·” ÌÅ” ÌÅ” ÌÅ”” ÌÆ” ÌÆ” ÌÆ” ÌÆ‘” ÌÇ–” Ì·” Ì·” ÌÈ” ÌÈ” ÌÈ”# ÌÈ–” Ì·” Ì·” ÌÉ”# ÌÉ”$ ÌÉ”% ÌÉ˜” Ì·” Ì·” ÌÊ”& ÌÊ”' ÌÊ ”0 ÌÊ)”1 ÌÊ*”7 ÌÊ0–” Ì·” Ì·” ÌË” ÌË”  ÌË”" ÌË’” Ì¸” Ì¸”” Ì¸” Ì¸” Ì½”' Ì½"˜” Ì¸” Ì¸” Ì¾”+ Ì¾&”, Ì¾'”5 Ì¾0”6 Ì¾1”; Ì¾6˜” Ì¸” Ì¸” Ì¿”& Ì¿!”' Ì¿"”0 Ì¿+”1 Ì¿,”7 Ì¿2–” Ì¸” Ì¸” ÌÀ” ÌÀ” ÌÀ”$ ÌÀ–” Ì¸” Ì¸” ÌÁ”$ ÌÁ”% ÌÁ ”( ÌÁ#–” Ì¸” Ì¸” ÌÂ” ÌÂ” ÌÂ”! ÌÂ–” Ì¸” Ì¸” ÌÃ”# ÌÃ”$ ÌÃ”% ÌÃ ˜” Ì¹” Ì¹”! Ì¹”% Ì¹”& Ì¹”/ Ì¹(”0 Ì¹)”3 Ì¹,–” Ì¹” Ì¹” Ìº” Ìº”  Ìº”% Ìº"–” Ì¹” Ì¹” Ì»”& Ì»#”' Ì»$”* Ì»'’” Ì¸” Ì¸’” Ì·” Ì·’” ÌÌ” ÌÌ’” ÌÍ” ÌÍ“” ÌÕ”% ÌÕ”& ÌÕ”” ÌÖ”  ÌÖ”" ÌÖ”% ÌÖ!‘” Ì×’” ÌÌ” ÌÌ–” ÌÍ” ÌÍ” ÌÎ” ÌÎ”  ÌÎ”# ÌÎ’” ÌÌ” ÌÌ–” ÌÍ” ÌÍ” ÌÏ”% ÌÏ”& ÌÏ”' ÌÏ ’” ÌÌ” ÌÌ•” ÌÍ” ÌÍ” ÌÐ”  ÌÐ”! ÌÐ•” ÌÑ” ÌÑ” ÌÑ”  ÌÑ”" ÌÑ”” ÌÒ” ÌÒ”! ÌÒ”$ ÌÒ ”” ÌÓ” ÌÓ”! ÌÓ”# ÌÓ‘” ÌÔ’” ÌÕ”% ÌÕ’” Ìµ” Ìµ’” Ì¶” Ì¶’” ÌÙ” ÌÙ’” ÌÚ” ÌÚ’” ÌÙ” ÌÙ–” ÌÚ” ÌÚ” Í”& Í”' Í”( Í’” ÌÛ” ÌÛ˜” ÌÜ” ÌÜ”" ÌÜ”$ ÌÜ”) ÌÜ”+ ÌÜ ”, ÌÜ!”. ÌÜ#’” ÌÛ” ÌÛ–” ÌÜ” ÌÜ” Ìå”' Ìå”( Ìå”) Ìå’” ÌÛ” ÌÛ˜” ÌÜ” ÌÜ” Ìæ”) Ìæ”* Ìæ ”3 Ìæ)”4 Ìæ*”: Ìæ0’” ÌÛ” ÌÛ–” ÌÜ” ÌÜ” Ìç”! Ìç”" Ìç”# Ìç˜” ÌÝ” ÌÝ”  ÌÝ”$ ÌÝ”% ÌÝ”. ÌÝ%”/ ÌÝ&”3 ÌÝ*–” ÌÝ” ÌÝ” ÌÞ”! ÌÞ”" ÌÞ”$ ÌÞ ˜” ÌÝ” ÌÝ” Ìß”# Ìß”$ Ìß ”. Ìß*”/ Ìß+”3 Ìß/–” ÌÝ” ÌÝ” Ìà”" Ìà”# Ìà”, Ìà(’” ÌÝ” ÌÝ˜” Ìá” Ìá”  Ìá”$ Ìá”% Ìá”. Ìá%”/ Ìá&”5 Ìá,–” Ìá” Ìá” Ìâ”! Ìâ”" Ìâ”$ Ìâ –” Ìá” Ìá” Ìã”" Ìã”# Ìã”, Ìã(’” Ìá” Ìá’” ÌÛ” ÌÛ’” ÌÜ” ÌÜ’” Ìè” Ìè˜” Ìé” Ìé”" Ìé”$ Ìé”) Ìé”+ Ìé ”, Ìé!”. Ìé#’” Ìè” Ìè–” Ìé” Ìé” Ìò”' Ìò”( Ìò”) Ìò’” Ìè” Ìè˜” Ìé” Ìé” Ìó”) Ìó”* Ìó ”3 Ìó)”4 Ìó*”: Ìó0’” Ìè” Ìè–” Ìé” Ìé” Ìô”! Ìô”" Ìô”# Ìô˜” Ìê” Ìê”  Ìê”$ Ìê”% Ìê”. Ìê%”/ Ìê&”3 Ìê*–” Ìê” Ìê” Ìë”! Ìë”" Ìë”$ Ìë ˜” Ìê” Ìê” Ìì”# Ìì”$ Ìì ”. Ìì*”/ Ìì+”3 Ìì/–” Ìê” Ìê” Ìí”" Ìí”# Ìí”, Ìí(’” Ìê” Ìê˜” Ìî” Ìî”  Ìî”$ Ìî”% Ìî”. Ìî%”/ Ìî&”5 Ìî,–” Ìî” Ìî” Ìï”! Ìï”" Ìï”$ Ìï –” Ìî” Ìî” Ìð”" Ìð”# Ìð”, Ìð(’” Ìî” Ìî’” Ìè” Ìè’” Ìé” Ìé’” Ìõ” Ìõ˜” Ìö” Ìö”" Ìö”$ Ìö”) Ìö”+ Ìö ”, Ìö!”. Ìö#’” Ìõ” Ìõ–” Ìö” Ìö” Ìÿ”' Ìÿ”( Ìÿ”) Ìÿ’” Ìõ” Ìõ˜” Ìö” Ìö” Í ”) Í ”* Í  ”3 Í )”4 Í *”: Í 0’” Ìõ” Ìõ–” Ìö” Ìö” Í”! Í”" Í”# Í˜” Ì÷” Ì÷”  Ì÷”$ Ì÷”% Ì÷”. Ì÷%”/ Ì÷&”3 Ì÷*–” Ì÷” Ì÷” Ìø”! Ìø”" Ìø”$ Ìø ˜” Ì÷” Ì÷” Ìù”# Ìù”$ Ìù ”. Ìù*”/ Ìù+”3 Ìù/˜” Ì÷” Ì÷” Ìú”" Ìú”# Ìú”( Ìú$”) Ìú%”. Ìú*’” Ì÷” Ì÷˜” Ìû” Ìû”  Ìû”$ Ìû”% Ìû”. Ìû%”/ Ìû&”5 Ìû,–” Ìû” Ìû” Ìü”! Ìü”" Ìü”$ Ìü ˜” Ìû” Ìû” Ìý”" Ìý”# Ìý”( Ìý$”) Ìý%”. Ìý*’” Ìû” Ìû’” Ìõ” Ìõ’” Ìö” Ìö’” ÌÙ” ÌÙ’” ÌÚ” ÌÚ’” Í” Í’” Í” Í’” Í” Í–” Í” Í” Í” Í” Í”$ Í’” Í” Í˜” Í” Í” Í”& Í”' Í”0 Í'”1 Í(”< Í3Ü ” Í” Í”! Í”# Í”( Í”* Í”/ Í$”1 Í&”6 Í+”8 Í-”: Í/”ÌC Í8”ÌE Í:”ÌG Í<”ÌI Í>”ÌS ÍÌH”ÌU ÍÌJ”Ì` ÍÌU”Ìb ÍÌW”Ìd ÍÌY’” Í” Í˜” Í” Í” Í”# Í”$ Í”) Í$”* Í%”/ Í*–” Í” Í” Í	” Í	”  Í	”" Í	’” Í” ÍÜ ” Í” Í”! Í”# Í”( Í”* Í”/ Í$”1 Í&”6 Í+”8 Í-”: Í/”ÌC Í8”ÌE Í:”ÌG Í<”ÌI Í>”ÌS ÍÌH”ÌU ÍÌJ”Ì` ÍÌU”Ìb ÍÌW”Ìd ÍÌY’” Í” Í˜” Í” Í” Í”# Í”$ Í”) Í$”* Í%”/ Í*–” Í” Í” Í” Í”  Í”" Í’” Í” ÍÜ ” Í” Í”! Í”# Í”( Í”* Í”/ Í$”1 Í&”6 Í+”8 Í-”: Í/”ÌC Í8”ÌE Í:”ÌG Í<”ÌI Í>”ÌS ÍÌH”ÌU ÍÌJ”Ì` ÍÌU”Ìb ÍÌW”Ìd ÍÌY’” Í” Í˜” Í” Í” Í”# Í”$ Í”) Í$”* Í%”/ Í*–” Í” Í” Í” Í”  Í”" Í’” Í” ÍÜ ” Í” Í”! Í”# Í”( Í”* Í”/ Í$”1 Í&”6 Í+”8 Í-”: Í/”ÌC Í8”ÌE Í:”ÌG Í<”ÌI Í>”ÌS ÍÌH”ÌU ÍÌJ”Ì` ÍÌU”Ìb ÍÌW”Ìd ÍÌY’” Í” Í˜” Í” Í” Í”# Í”$ Í”) Í$”* Í%”/ Í*–” Í” Í” Í” Í”  Í”" Í’” Í” Í’” Í” Í’” Í” Í’” Í ” Í ’” Í!” Í!’” Í ” Í –” Í!” Í!” Ív”  Ív”! Ív”' Ív’” Í"” Í"˜” Í#” Í#” Í#”! Í#”& Í#”( Í#”) Í#”+ Í# ’” Í"” Í"–” Í#” Í#” Í8” Í8” Í8”$ Í8’” Í"” Í"–” Í#” Í#” Í9” Í9”  Í9”" Í9” Í$” Í$”  Í$”$ Í$”% Í$”0 Í$'”1 Í$(”5 Í$,”6 Í$-”? Í$6”Ì@ Í$7”ÌD Í$;”ÌE Í$<–” Í$” Í$” Í%”! Í%”" Í%”$ Í% ˜” Í$” Í$” Í&”" Í&”# Í&”( Í&$”) Í&%”. Í&*’” Í$” Í$“” Í'” Í'”" Í'˜” Í(” Í(” Í(”# Í(”$ Í( ”- Í()”. Í(*”2 Í(.”” Í)” Í)” Í)” Í)˜” Í*” Í*” Í*”! Í*”" Í*”+ Í*'”, Í*(”4 Í*0‘” Í+–” Í'” Í'” Í,”' Í,!”( Í,"”) Í,#˜” Í'” Í'” Í-”% Í-”& Í- ”+ Í-%”, Í-&”1 Í-+˜” Í'” Í'” Í.”( Í."”) Í.#”. Í.(”/ Í.)”4 Í..–” Í'” Í'” Í/”% Í/”& Í/ ”1 Í/+–” Í'” Í'” Í0”) Í0#”* Í0$”+ Í0%™” Í'” Í'” Í1”# Í1”$ Í1”% Í1”* Í1$”, Í1&”. Í1(˜” Í2”% Í2#”& Í2$”. Í2,”/ Í2-”4 Í22”5 Í23”6 Í23’” Í3” Í3” Í4” Í4”  Í4”$ Í4”% Í4”0 Í4'”1 Í4(”5 Í4,”6 Í4-”? Í46”Ì@ Í47”ÌH Í4?”ÌI Í4Ì@–” Í4” Í4” Í5”! Í5”" Í5”$ Í5 ˜” Í4” Í4” Í6”" Í6”# Í6”( Í6$”) Í6%”. Í6*’” Í4” Í4’” Í"” Í"’” Í#” Í#’” Í:” Í:’” Í;” Í;’” Í:” Í:–” Í;” Í;” Íp” Íp” Íp”$ Íp’” Í:” Í:•” Í;” Í;” Íq” Íq”  Íq”” Ír” Ír”  Ír”" Ír‘” Ís’” Í:” Í:˜” Í;” Í;” Ít”& Ít”' Ít ”0 Ít)”1 Ít*”< Ít5š” Í<” Í<” Í<” Í<”& Í<#”' Í<$”/ Í<,”4 Í</”: Í<5”< Í<6’”  Í=”% Í=˜”  Í=”% Í=”& Í>”/ Í> ”0 Í>!”5 Í>&”6 Í>'”; Í>,–”  Í=”% Í=”& Í?”+ Í?”, Í?”. Í?—”  Í=”% Í=”& Í@”- Í@”. Í@”1 Í@!”3 Í@#™”$ ÍA”( ÍA”) ÍA”2 ÍA&”3 ÍA'”; ÍA/”> ÍA0”ÌF ÍA8”ÌG ÍA8’”  ÍB”! ÍB‘” ÍCš” ÍC” ÍC”! ÍC”" ÍC ”+ ÍC)”, ÍC*”4 ÍC2”9 ÍC5”ÌA ÍC=”ÌC ÍC>’”  ÍD”% ÍD˜”  ÍD”% ÍD”& ÍE”/ ÍE ”0 ÍE!”5 ÍE&”6 ÍE'”; ÍE,–”  ÍD”% ÍD”& ÍF”+ ÍF”, ÍF”. ÍF—”  ÍD”% ÍD”& ÍG”- ÍG”. ÍG”1 ÍG!”3 ÍG#™”$ ÍH”( ÍH”) ÍH”2 ÍH&”3 ÍH'”; ÍH/”> ÍH0”ÌF ÍH8”ÌG ÍH8’”  ÍI”! ÍI‘” ÍJš” ÍJ” ÍJ”! ÍJ”" ÍJ ”+ ÍJ)”, ÍJ*”4 ÍJ2”9 ÍJ5”ÌA ÍJ=”ÌC ÍJ>’”  ÍK”% ÍK˜”  ÍK”% ÍK”& ÍL”/ ÍL ”0 ÍL!”5 ÍL&”6 ÍL'”; ÍL,–”  ÍK”% ÍK”& ÍM”+ ÍM”, ÍM”. ÍM—”  ÍK”% ÍK”& ÍN”- ÍN”. ÍN”1 ÍN!”3 ÍN#™”$ ÍO”( ÍO”) ÍO”2 ÍO&”3 ÍO'”; ÍO/”> ÍO0”ÌD ÍO6”ÌE ÍO6’”  ÍP”! ÍP‘” ÍQ‘” ÍQ’” ÍS” ÍS˜” ÍS” ÍS” ÍT”# ÍT”$ ÍT”) ÍT$”* ÍT%”/ ÍT*–” ÍS” ÍS” ÍU” ÍU”  ÍU”" ÍU—” ÍS” ÍS” ÍV”! ÍV”" ÍV”% ÍV”' ÍV!–” ÍW”% ÍW#”& ÍW$”. ÍW,”0 ÍW.”1 ÍW.’” ÍX” ÍX’” ÍY” ÍY” ÍZ” ÍZ”! ÍZ”% ÍZ”& ÍZ”/ ÍZ&”0 ÍZ'”6 ÍZ-”7 ÍZ-”8 ÍZ.”Ì¨ ÍZÌG”Ì© ÍZÌH”Í ÍZÌ_’” ÍY” ÍY˜” ÍZ” ÍZ” Í[”# Í[”$ Í[”) Í[$”* Í[%”/ Í[*’” ÍY” ÍY–” ÍZ” ÍZ” Í\” Í\”  Í\”" Í\’” ÍY” ÍY—” ÍZ” ÍZ” Í]”! Í]”" Í]”% Í]”' Í]!Ü "” Í^” Í^” Í^”& Í^$”' Í^%”- Í^+”. Í^+”/ Í^,”0 Í^,”= Í^9”> Í^:”ÌD Í^Ì@”ÌF Í^ÌB”ÌG Í^ÌB”ÌH Í^ÌC”ÌI Í^ÌC”ÌV Í^ÌP”ÌW Í^ÌQ”Ì_ Í^ÌY”Ì` Í^ÌZ”Ìd Í^Ì^”Ìe Í^Ì_”Ìn Í^Ìh”Ìo Í^Ìi”Ìw Í^Ìq”Ìx Í^Ìr”Ì| Í^Ìv”Ì} Í^Ìw”Ì† Í^Ì€”Ì‡ Í^Ì”Ì Í^ÌŠ”Ì‘ Í^Ì‹”Ì’ Í^ÌŒ”Ì“ Í^ÌŒ’” Í_” Í_’” Í`” Í`’” Ía” Ía’” Í`” Í`˜” Ía” Ía” Íb”# Íb”$ Íb”) Íb$”* Íb%”/ Íb*’” Í`” Í`–” Ía” Ía” Íc” Íc”  Íc”" Íc’” Í`” Í`—” Ía” Ía” Íd”! Íd”" Íd”% Íd”' Íd!–” Íe”% Íe#”& Íe$”. Íe,”0 Íe.”1 Íe.’” Íf” Íf’” Íg” Íg’” Íh” Íh’” Íg” Íg˜” Íh” Íh” Íi”# Íi”$ Íi”) Íi$”* Íi%”/ Íi*’” Íg” Íg–” Íh” Íh” Íj” Íj”  Íj”" Íj’” Íg” Íg—” Íh” Íh” Ík”! Ík”" Ík”% Ík ”' Ík"—” Íl” Íl” Íl”( Íl&”+ Íl)”0 Íl.”1 Íl.—” Ím” Ím” Ím”) Ím'”, Ím*”- Ím+”. Ím+’” Ín” Ín’” Í:” Í:’” Í;” Í;’” Í ” Í ’” Í!” Í!’” Ì³” Ì³’” Ì´” Ì´’” Ì±
+” Ì±’” Ì²
+” Ì²’” Ì¨” Ì¨’” Ì©” Ì©’” Í” Í’” Í‚” Í‚“” Íî	”% Íî”& Íî”” Íï
+”  Íï”" Íï”% Íï‘” Íð	’” Í” Í˜” Í‚” Í‚” Íì	”! Íì”" Íì”& Íì”' Íì”2 Íì ’” Íî	”% Íî’” Í” Í–” Í‚” Í‚” Íñ	”* Íñ”+ Íñ”6 Íñ$’” Í” Í˜” Í‚” Í‚” Íò	”" Íò”# Íò”' Íò”( Íò”4 Íò"’” Í” ÍÜ ” Í‚” Í‚” Íó	”) Íó”* Íó”+ Íó”7 Íó%”8 Íó&”> Íó,”? Íó-”ÌA Íó/”ÌB Íó0”ÌN Íó<”ÌO Íó=”ÌU ÍóÌC”ÌV ÍóÌD’” Íƒ
+” Íƒ–” Íƒ
+” Íƒ” Í†”  Í†”! Í†”' Í†–” Íƒ
+” Íƒ” Í‡”' Í‡”( Í‡”) Í‡—” Íƒ
+” Íƒ” Íˆ”" Íˆ”# Íˆ”& Íˆ”( Íˆ—” Í‰” Í‰” Í‰”( Í‰”+ Í‰”/ Í‰#”0 Í‰#—” ÍŠ” ÍŠ” ÍŠ”) ÍŠ”, ÍŠ ”- ÍŠ!”. ÍŠ!’” Í‹
+” Í‹’” Íƒ
+” Íƒ’” Í
+” Í–” Í
+” Í” Íê”! Íê”" Íê”% Íê’” ÍŽ” ÍŽ–” ÍŽ” ÍŽ” Í©” Í©” Í©”$ Í©–” ÍŽ” ÍŽ” Íª”' Íª”( Íª”3 Íª(–” ÍŽ” ÍŽ” Í«” Í«”  Í«”! Í«•” ÍŽ” ÍŽ” Í¬” Í¬” Í¬˜” Í­” Í­” Í­”! Í­”' Í­”) Í­”* Í­ ”, Í­"”” Í®” Í®” Í®”* Í® ‘” Í¯•” ÍŽ” ÍŽ” Í°”$ Í°”% Í°”” Í±” Í±”! Í±”" Í±”” Í²”  Í²”" Í²”# Í²‘” Í³’” Í” Í–” Í” Í” Í”” Í”” Í””  Í”–” Í” Í” Í•”# Í•”$ Í•”% Í•˜” Í” Í” Í–”& Í–”' Í–”0 Í–'”1 Í–(”7 Í–.’” Í” Í–” Í” Í” Í‘” Í‘”  Í‘”" Í‘–” Í” Í” Í’”# Í’”$ Í’”- Í’&’” Í” Í˜” Í˜” Í˜” Í˜”! Í˜”& Í˜”( Í˜”) Í˜”+ Í˜–” Í˜” Í˜” Í”$ Í”% Í”& Íœ” Í™” Í™”  Í™”) Í™”- Í™"”. Í™#”7 Í™,”8 Í™-”Ì@ Í™5”ÌA Í™6”ÌG Í™<”ÌJ Í™?˜” Í™” Í™” Íš”" Íš”# Íš”( Íš"”) Íš#”. Íš(–” Í™” Í™” Í›”! Í›”" Í›”$ Í›’” Í™” Í™’” Í˜” Í˜’” ÍŸ” ÍŸ–” ÍŸ” ÍŸ” Í ”# Í ”$ Í ”/ Í &–” ÍŸ” ÍŸ” Í¡” Í¡”  Í¡”" Í¡–” ÍŸ” ÍŸ” Í¢”  Í¢”! Í¢”# Í¢š” ÍŸ” ÍŸ” Í£”  Í£”! Í£”# Í£”( Í£”* Í£!”, Í£#”. Í£%—” ÍŸ” ÍŸ” Í¤”! Í¤”" Í¤”% Í¤”' Í¤—” Í¥” Í¥” Í¥”( Í¥"”+ Í¥%”/ Í¥)”0 Í¥)—” Í¦” Í¦” Í¦”) Í¦#”, Í¦&”- Í¦'”. Í¦'’” Í§” Í§’” ÍŽ” ÍŽ’” Íµ” Íµ’” Í¶” Í¶’” Íµ” Íµ–” Í¶” Í¶” Íæ”% Íæ”& Íæ”' Íæ’” Íµ” Íµ–” Í¶” Í¶” Íç”( Íç”) Íç”4 Íç(’” Í·” Í·’”; Í·ÌD”Ì@ Í·ÌQ’”$ Í¸”, Í¸•”  Í¸”( Í¸”) ÍÝ”4 ÍÝ”5 ÍÝ™”$ ÍÞ”' ÍÞ”) ÍÞ”- ÍÞ”. ÍÞ”: ÍÞ(”ÌF ÍÞ)”ÌK ÍÞ.”ÌL ÍÞ/‘”! Íß•”  Í¸”( Í¸”) Íà”/ Íà”0 Íà˜”$ Íá”) Íá”+ Íá”- Íá”3 Íá!”5 Íá#”6 Íá$”8 Íá&””$ Íâ”) Íâ”+ Íâ”6 Íâ$‘”! Íã’”$ Í¹”' Í¹˜”$ Í¹”' Í¹”( ÍØ”2 ÍØ”3 ÍØ”Ì@ ÍØ+”ÌA ÍØ,”ÌG ÍØ2—”$ Í¹”' Í¹”( ÍÙ”/ ÍÙ”0 ÍÙ”3 ÍÙ”5 ÍÙ˜”( ÍÚ”5 ÍÚ!”6 ÍÚ"”> ÍÚ*”? ÍÚ+”ÌC ÍÚ/”ÌD ÍÚ0”ÌE ÍÚ0’”$ ÍÛ”% ÍÛ’”$ Íº”' Íº–”$ Íº”' Íº”( Í¾”- Í¾”. Í¾”0 Í¾–”$ Íº”' Íº”( Í¿”3 Í¿ ”4 Í¿!”5 Í¿"˜”$ Íº”' Íº”( ÍÀ”6 ÍÀ#”7 ÍÀ$”Ì@ ÍÀ-”ÌA ÍÀ.”ÌG ÍÀ4›”$ Í»”( Í»”0 Í»”1 Í»”6 Í»!”9 Í»$”: Í»%”; Í»&”< Í»'”ÌD Í»/”ÌF Í»1–”$ Í»”( Í»”) Í¼”2 Í¼"”3 Í¼#”> Í¼.’”  Í»”$ Í»’”  Íº”# Íº’”$ ÍÂ”) ÍÂ˜”$ ÍÃ”' ÍÃ”/ ÍÃ”1 ÍÃ”6 ÍÃ”8 ÍÃ!”: ÍÃ#”< ÍÃ%’”$ ÍÂ”) ÍÂ–”$ ÍÃ”' ÍÃ”( ÍÐ”4 ÍÐ!”5 ÍÐ"”6 ÍÐ#’”$ ÍÄ”* ÍÄ–”$ ÍÄ”* ÍÄ”+ ÍÌ”7 ÍÌ#”8 ÍÌ$”9 ÍÌ%˜”$ ÍÄ”* ÍÄ”+ ÍÍ”5 ÍÍ!”6 ÍÍ"”ÌE ÍÍ1”ÌF ÍÍ2”ÌK ÍÍ7˜”$ ÍÄ”* ÍÄ”+ ÍÎ”9 ÍÎ%”: ÍÎ&”ÌC ÍÎ/”ÌD ÍÎ0”ÌJ ÍÎ6–”$ ÍÅ”( ÍÅ”0 ÍÅ”4 ÍÅ!”5 ÍÅ"”9 ÍÅ&–”$ ÍÅ”( ÍÅ”) ÍÆ”1 ÍÆ#”2 ÍÆ$”4 ÍÆ&–”$ ÍÅ”( ÍÅ”) ÍÇ”2 ÍÇ$”3 ÍÇ%”> ÍÇ0’”  ÍÅ”$ ÍÅ–”$ ÍÈ”( ÍÈ”0 ÍÈ”4 ÍÈ!”5 ÍÈ"”; ÍÈ(–”$ ÍÈ”( ÍÈ”) ÍÉ”1 ÍÉ#”2 ÍÉ$”4 ÍÉ&˜”$ ÍÈ”( ÍÈ”) ÍÊ”2 ÍÊ$”3 ÍÊ&”8 ÍÊ+”9 ÍÊ,”= ÍÊ0’”  ÍÈ”$ ÍÈ’”  ÍÄ”& ÍÄ’”  ÍÂ”% ÍÂ’”  ÍÃ”# ÍÃ’”$ ÍÒ”) ÍÒ–”$ ÍÒ”) ÍÒ”* ÍÓ”/ ÍÓ”0 ÍÓ”2 ÍÓ–”$ ÍÒ”) ÍÒ”* ÍÔ”0 ÍÔ”1 ÍÔ”3 ÍÔ š”$ ÍÒ”) ÍÒ”* ÍÕ”0 ÍÕ”1 ÍÕ”3 ÍÕ ”8 ÍÕ%”: ÍÕ'”< ÍÕ)”> ÍÕ+˜”$ ÍÒ”) ÍÒ”* ÍÖ”3 ÍÖ ”4 ÍÖ!”9 ÍÖ&”: ÍÖ'”> ÍÖ+’”  Í¹”# Í¹’”  Í¸”( Í¸’” Í¸”$ Í¸–”7 Í·”; Í·”< Í·”ÌE Í·$”ÌF Í·%”ÌN Í·-’” Í·” Í·’” Íµ” Íµ’” Í¶” Í¶’” Í
+” Í’” Í” Í’” Í‚” Í‚’” Ì§” Ì§—” Íü”" Íü”# Íü”$ Íü”+ Íü,”- Íü.”/ Íü0™” Íý” Íý
+” Íý” Íý”! Íý”( Íý”) Íý”2 Íý(”3 Íý(’” Íþ” Íþ”” Íÿ”' Íÿ”( Íÿ”, Íÿ‘” Í ‘”  	’” ”	 ‘”) #‘”  	’” ”	 ‘”* !‘”  Ì†’” Ì…”	 Ì…‘”' Ì†Ì[ÔrH–§version¤file§sources®sourcesContent¥names¨mappingsÀ‘À‘ÀÜ ‘”    ‘”   ‘”   ‘”   ‘”   ‘”   ‘”   ‘”   ‘”   ‘”  	 ‘”  
+ ‘”   ‘”   ‘”   ‘”   ‘”   ‘”   ‘”   ‘”   ‘”   ‘”   ‘”   ‘”   ‘”   ‘”   ‘”   ‘”   ‘”   ‘”   ‘”   ‘”   ‘”   ‘”    ‘”  ! ‘”  " ‘”  # ‘”  $ ‘”  % ‘”  & ‘”  ' ‘”  ( ‘”  ) ‘”  * ‘”  + ‘”  , ‘”  - ‘”  . ‘”  / ‘”  0 ‘”  1 ‘”  2 ‘”  3 ‘”  4 ‘”  5 ‘”  6 ‘”  7 ‘”  8 ‘”  9 ‘”  : ‘”  ; ‘”  < ‘”  = ‘”  > ‘”  ? ‘”  Ì@ ‘”  ÌA ‘”  ÌB ‘”  ÌC ‘”  ÌD ‘”  ÌE ‘”  ÌF ‘”  ÌG ‘”  ÌH ‘”  ÌI ‘”  ÌJ ‘”  ÌK ‘”  ÌL ‘”  ÌM ‘”  ÌN ‘”  ÌO ‘”  ÌP ‘”  ÌQ ‘”  ÌR ‘”  ÌS ‘”  ÌT ‘”  ÌU ‘”  ÌV ‘”  ÌW ‘”  ÌX ‘”  ÌY ‘”  ÌZ ‘”  Ì[ ‘”  Ì\ ‘”  Ì] ‘”  Ì^ ‘”  Ì_ ‘”  Ì` ‘”  Ìa ‘”  Ìb ‘”  Ìc ‘”  Ìd ‘”  Ìe ‘”  Ìf ‘”  Ìg ‘”  Ìh ‘”  Ìi ‘”  Ìj ‘”  Ìk ‘”  Ìl ‘”  Ìm ‘”  Ìn ‘”  Ìo ‘”  Ìp ‘”  Ìq ‘”  Ìr ‘”  Ìs ‘”  Ìt ‘”  Ìu ‘”  Ìv ‘”  Ìw ‘”  Ìx ‘”  Ìy ‘”  Ìz ‘”  Ì{ ‘”  Ì| ‘”  Ì} ‘”  Ì~ ‘”  Ì ‘”  Ì€ ‘”  Ì ‘”  Ì‚ ‘”  Ìƒ ‘”  Ì„ ‘”  Ì… ‘”  Ì† ‘”  Ì‡ ‘”  Ìˆ ‘”  Ì‰ ‘”  ÌŠ ‘”  Ì‹ ‘”  ÌŒ ‘”  Ì ‘”  ÌŽ ‘”  Ì ‘”  Ì ‘”  Ì‘ ‘”  Ì’ ‘”  Ì“ ‘”  Ì” ‘”  Ì• ‘”  Ì– ‘”  Ì— ‘”  Ì˜ ‘”  Ì™ ‘”  Ìš ‘”  Ì› ‘”  Ìœ ‘”  Ì ‘”  Ìž ‘”  ÌŸ ‘”  Ì  ‘”  Ì¡ ‘”  Ì¢ ‘”  Ì£ ‘”  Ì¤ ‘”  Ì¥ ‘”  Ì¦ ‘”  Ì§ ‘”  Ì¨ ‘”  Ì© ‘”  Ìª ‘”  Ì« ‘”  Ì¬ ‘”  Ì­ ‘”  Ì® ‘”  Ì¯ ‘”  Ì° ‘”  Ì± ‘”  Ì² ‘”  Ì³ ‘”  Ì´ ‘”  Ìµ ‘”  Ì¶ ‘”  Ì· ‘”  Ì¸ ‘”  Ì¹ ‘”  Ìº ‘”  Ì» ‘”  Ì¼ ‘”  Ì½ ‘”  Ì¾ ‘”  Ì¿ ‘”  ÌÀ ‘”  ÌÁ ‘”  ÌÂ ‘”  ÌÃ ‘”  ÌÄ ‘”  ÌÅ ‘”  ÌÆ ‘”  ÌÇ ‘”  ÌÈ ‘”  ÌÉ ‘”  ÌÊ ‘”  ÌË ‘”  ÌÌ ‘”  ÌÍ ‘”  ÌÎ ‘”  ÌÏ ‘”  ÌÐ ‘”  ÌÑ ‘”  ÌÒ ‘”  ÌÓ ‘”  ÌÔ ‘”  ÌÕ ‘”  ÌÖ ‘”  Ì× ‘”  ÌØ ‘”  ÌÙ ‘”  ÌÚ ‘”  ÌÛ ‘”  ÌÜ ‘”  ÌÝ ‘”  ÌÞ ‘”  Ìß ‘”  Ìà ‘”  Ìá ‘”  Ìâ ‘”  Ìã ‘”  Ìä ‘”  Ìå ‘”  Ìæ ‘”  Ìç ‘”  Ìè ‘”  Ìé ‘”  Ìê ‘”  Ìë ‘”  Ìì ‘”  Ìí ‘”  Ìî ‘”  Ìï ‘”  Ìð ‘”  Ìñ ‘”  Ìò ‘”  Ìó ‘”  Ìô ‘”  Ìõ ‘”  Ìö ‘”  Ì÷ ‘”  Ìø ‘”  Ìù ‘”  Ìú ‘”  Ìû ‘”  Ìü ‘”  Ìý ‘”  Ìþ ‘”  Ìÿ ‘”  Í  ‘”  Í ‘”  Í ‘”  Í ‘”  Í ‘”  Í ‘”  Í ‘”  Í ‘”  Í ‘”  Í	 ‘”  Í
+ ‘”  Í ‘”  Í ‘”  Í ‘”  Í ‘”  Í ‘”  Í ‘”  Í ‘”  Í ‘”  Í ‘”  Í ‘”  Í ‘”  Í ‘”  Í ‘”  Í ‘”  Í ‘”  Í ‘”  Í ‘”  Í ‘”  Í ‘”  Í ‘”  Í ‘”  Í  ‘”  Í! ‘”  Í" ‘”  Í# ‘”  Í$ ‘”  Í% ‘”  Í& ‘”  Í' ‘”  Í( ‘”  Í) ‘”  Í* ‘”  Í+ ‘”  Í, ‘”  Í- ‘”  Í. ‘”  Í/ ‘”  Í0 ‘”  Í1 ‘”  Í2 ‘”  Í3 ‘”  Í4 ‘”  Í5 ‘”  Í6 ‘”  Í7 ‘”  Í8 ‘”  Í9 ‘”  Í: ‘”  Í; ‘”  Í< ‘”  Í= ‘”  Í> ‘”  Í? ‘”  Í@ ‘”  ÍA ‘”  ÍB ‘”  ÍC ‘”  ÍD ‘”  ÍE ‘”  ÍF ‘”  ÍG ‘”  ÍH ‘”  ÍI ‘”  ÍJ ‘”  ÍK ‘”  ÍL ‘”  ÍM ‘”  ÍN ‘”  ÍO ‘”  ÍP ‘”  ÍQ ‘”  ÍR ‘”  ÍS ‘”  ÍT ‘”  ÍU ‘”  ÍV ‘”  ÍW ‘”  ÍX ‘”  ÍY ‘”  ÍZ ‘”  Í[ ‘”  Í\ ‘”  Í] ‘”  Í^ ‘”  Í_ ‘”  Í` ‘”  Ía ‘”  Íb ‘”  Íc ‘”  Íd ‘”  Íe ‘”  Íf ‘”  Íg ‘”  Íh ‘”  Íi ‘”  Íj ‘”  Ík ‘”  Íl ‘”  Ím ‘”  Ín ‘”  Ío ‘”  Íp ‘”  Íq ‘”  Ír ‘”  Ís ‘”  Ít ‘”  Íu ‘”  Ív ‘”  Íw ‘”  Íx ‘”  Íy ‘”  Íz ‘”  Í{ ‘”  Í| ‘”  Í} ‘”  Í~ ‘”  Í ‘”  Í€ ‘”  Í ‘”  Í‚ ‘”  Íƒ ‘”  Í„ ‘”  Í… ‘”  Í† ‘”  Í‡ ‘”  Íˆ ‘”  Í‰ ‘”  ÍŠ ‘”  Í‹ ‘”  ÍŒ ‘”  Í ‘”  ÍŽ ‘”  Í ‘”  Í ‘”  Í‘ ‘”  Í’ ‘”  Í“ ‘”  Í” ‘”  Í• ‘”  Í– ‘”  Í— ‘”  Í˜ ‘”  Í™ ‘”  Íš ‘”  Í› ‘”  Íœ ‘”  Í ‘”  Íž ‘”  ÍŸ ‘”  Í  ‘”  Í¡ ‘”  Í¢ ‘”  Í£ ‘”  Í¤ ‘”  Í¥ ‘”  Í¦ ‘”  Í§ ‘”  Í¨ ‘”  Í© ‘”  Íª ‘”  Í« ‘”  Í¬ ‘”  Í­ ‘”  Í® ‘”  Í¯ ‘”  Í° ‘”  Í± ‘”  Í² ‘”  Í³ ‘”  Í´ ‘”  Íµ ‘”  Í¶ ‘”  Í· ‘”  Í¸ ‘”  Í¹ ‘”  Íº ‘”  Í» ‘”  Í¼ ‘”  Í½ ‘”  Í¾ ‘”  Í¿ ‘”  ÍÀ ‘”  ÍÁ ‘”  ÍÂ ‘”  ÍÃ ‘”  ÍÄ ‘”  ÍÅ ‘”  ÍÆ ‘”  ÍÇ ‘”  ÍÈ ‘”  ÍÉ ‘”  ÍÊ ‘”  ÍË ‘”  ÍÌ ‘”  ÍÍ ‘”  ÍÎ ‘”  ÍÏ ‘”  ÍÐ ‘”  ÍÑ ‘”  ÍÒ ‘”  ÍÓ ‘”  ÍÔ ‘”  ÍÕ ‘”  ÍÖ ‘”  Í× ‘”  ÍØ ‘”  ÍÙ ‘”  ÍÚ ‘”  ÍÛ ‘”  ÍÜ ‘”  ÍÝ ‘”  ÍÞ ‘”  Íß ‘”  Íà ‘”  Íá ‘”  Íâ ‘”  Íã ‘”  Íä ‘”  Íå ‘”  Íæ ‘”  Íç ‘”  Íè ‘”  Íé ‘”  Íê ‘”  Íë ‘”  Íì ‘”  Íí ‘”  Íî ‘”  Íï ‘”  Íð ‘”  Íñ ‘”  Íò ‘”  Íó ‘”  Íô ‘”  Íõ ‘”  Íö ‘”  Í÷ ‘”  Íø ‘”  Íù ‘”  Íú ‘”  Íû ‘”  Íü ‘”  Íý ‘”  Íþ ‘”  Íÿ ‘”  Í  ‘”  Í ‘”  Í ‘”  Í ‘”  Í ‘”  Í ‘”  Í ‘”  Í ‘”  Í ‘”  Í	 ‘”  Í
+ ‘”  Í ‘”  Í ‘”  Í ‘”  Í ‘”  Í ‘”  Í ‘”  Í ‘”  Í ‘”  Í ‘”  Í ‘”  Í ‘”  Í ‘”  Í ‘”  Í ‘”  Í ‘”  Í ‘”  Í ‘”  Í ‘”  Í ‘”  Í ‘”  Í ‘”  Í  ‘”  Í! ‘”  Í" ‘”  Í# ‘”  Í$ ‘”  Í% ‘”  Í& ‘”  Í' ‘”  Í( ‘”  Í) ‘”  Í* ‘”  Í+ ‘”  Í, ‘”  Í- ‘”  Í. ‘”  Í/ ‘”  Í0 ‘”  Í1 ‘”  Í2 ‘”  Í3 ‘”  Í4 ‘”  Í5 ‘”  Í6 ‘”  Í7 ‘”  Í8 ‘”  Í9 ‘”  Í: ‘”  Í; ‘”  Í< ‘”  Í= ‘”  Í> ‘”  Í? ‘”  Í@ ‘”  ÍA ‘”  ÍB ‘”  ÍC ‘”  ÍD ‘”  ÍE ‘”  ÍF ‘”  ÍG ‘”  ÍH ‘”  ÍI ‘”  ÍJ ‘”  ÍK ‘”  ÍL ‘”  ÍM ‘”  ÍN ‘”  ÍO ‘”  ÍP ‘”  ÍQ ‘”  ÍR ‘”  ÍS ‘”  ÍT ‘”  ÍU ‘”  ÍV ‘”  ÍW ‘”  ÍX ‘”  ÍY ‘”  ÍZ ‘”  Í[ ‘”  Í\ ‘”  Í] ‘”  Í^ ‘”  Í_ ‘”  Í` ‘”  Ía ‘”  Íb ‘”  Íc ‘”  Íd ‘”  Íe ‘”  Íf ‘”  Íg ‘”  Íh ‘”  Íi ‘”  Íj ‘”  Ík ‘”  Íl ‘”  Ím ‘”  Ín ‘”  Ío ‘”  Íp ‘”  Íq ‘”  Ír ‘”  Ís ‘”  Ít ‘”  Íu ‘”  Ív ‘”  Íw ‘”  Íx ‘”  Íy ‘”  Íz ‘”  Í{ ‘”  Í| ‘”  Í} ‘”  Í~ ‘”  Í ‘”  Í€ ‘”  Í ‘”  Í‚ ‘”  Íƒ ‘”  Í„ ‘”  Í… ‘”  Í† ‘”  Í‡ ‘”  Íˆ ‘”  Í‰ ‘”  ÍŠ ‘”  Í‹ ‘”  ÍŒ ‘”  Í ‘”  ÍŽ ‘”  Í ‘”  Í ‘”  Í‘ ‘”  Í’ ‘”  Í“ ‘”  Í” ‘”  Í• ‘”  Í– ‘”  Í— ‘”  Í˜ ‘”  Í™ ‘”  Íš ‘”  Í› ‘”  Íœ ‘”  Í ‘”  Íž ‘”  ÍŸ ‘”  Í  ‘”  Í¡ ‘”  Í¢ ‘”  Í£ ‘”  Í¤ ‘”  Í¥ ‘”  Í¦ ‘”  Í§ ‘”  Í¨ ‘”  Í© ‘”  Íª ‘”  Í« ‘”  Í¬ ‘”  Í­ ‘”  Í® ‘”  Í¯ ‘”  Í° ‘”  Í± ‘”  Í² ‘”  Í³ ‘”  Í´ ‘”  Íµ ‘”  Í¶ ‘”  Í· ‘”  Í¸ ‘”  Í¹ ‘”  Íº ‘”  Í» ‘”  Í¼ ‘”  Í½ ‘”  Í¾ ‘”  Í¿ ‘”  ÍÀ ‘”  ÍÁ ‘”  ÍÂ ‘”  ÍÃ ‘”  ÍÄ ‘”  ÍÅ ‘”  ÍÆ ‘”  ÍÇ ‘”  ÍÈ ‘”  ÍÉ ‘”  ÍÊ ‘”  ÍË ‘”  ÍÌ ‘”  ÍÍ ‘”  ÍÎ ‘”  ÍÏ ‘”  ÍÐ ‘”  ÍÑ ‘”  ÍÒ ‘”  ÍÓ ‘”  ÍÔ ‘”  ÍÕ ‘”  ÍÖ ‘”  Í× ‘”  ÍØ ‘”  ÍÙ ‘”  ÍÚ ‘”  ÍÛ ‘”  ÍÜ ‘”  ÍÝ ‘”  ÍÞ ‘”  Íß ‘”  Íà ‘”  Íá ‘”  Íâ ‘”  Íã ‘”  Íä ‘”  Íå ‘”  Íæ ‘”  Íç ‘”  Íè ‘”  Íé ‘”  Íê ‘”  Íë ‘”  Íì ‘”  Íí ‘”  Íî ‘”  Íï ‘”  Íð ‘”  Íñ ‘”  Íò ‘”  Íó ‘”  Íô ‘”  Íõ ‘”  Íö ‘”  Í÷ ‘”  Íø ‘”  Íù ‘”  Íú ‘”  Íû ‘”  Íü ‘”  Íý ‘”  Íþ ‘”  Íÿ ÂÔ  ÔrI”²dynamicImportCache¹exportAllDeclarationCache»exportNamedDeclarationCache«importCache‘ÔrJ–¤type¥start£end«declarationªspecifiers¦source¶ExportNamedDeclarationÍkÍFÔrK™¤type¥start£end¢idªexpression©generator¥async¦params¤body³FunctionDeclarationÍrÍFÔrL”¤type¥start£end¤nameªIdentifierÍ{Í†«PlayBuilderÂÂÂ‘ÔrM•¤type¥start£end¤left¥right±AssignmentPatternÍ‡Í”LªIdentifierÍ‡Í¦parentÔrN•¤type¥start£end¥value£raw§LiteralÍÍ”À¤nullÔrO”¤type¥start£end¤body®BlockStatementÍ–ÍF‘O®BlockStatementÍÍC‘ÔrP”¤type¥start£endªexpression³ExpressionStatementÍ¨Í<ÔrQ–¤type¥start£end¦callee©arguments¨optional®CallExpressionÍ¨Í;ÔrR—¤type¥start£end¦object¨property¨computed¨optional°MemberExpressionÍ¨ÍÚÔrS–¤type¥start£end¤testªconsequent©alternateµConditionalExpressionÍ©Í¿LªIdentifierÍ©Í¯¦parentLªIdentifierÍ²Í¸¦parentÔrT“¤type¥start£end®ThisExpressionÍ»Í¿LªIdentifierÍÁÍÚ¹observeComponentCreation2ÂÂ’K·ArrowFunctionExpressionÍÛÍ(ÀÂÂÂ’LªIdentifierÍÜÍâ¦elmtIdLªIdentifierÍäÍó¯isInitialRenderO®BlockStatementÍøÍ(‘S«IfStatementÍÍLªIdentifierÍÍ¯isInitialRenderO®BlockStatementÍÍ¤”ÔrU•¤type¥start£end¬declarations¤kind³VariableDeclarationÍ/ÍÆ‘ÔrV•¤type¥start£end¢id¤init²VariableDeclaratorÍ3ÍÅLªIdentifierÍ3Í@­componentCallÔrW•¤type¥start£end¦callee©arguments­NewExpressionÍCÍÅLªIdentifierÍGÍK¤Play–SµConditionalExpressionÍLÍbLªIdentifierÍLÍR¦parentLªIdentifierÍUÍ[¦parentT®ThisExpressionÍ^ÍbÔrX”¤type¥start£endªproperties°ObjectExpressionÍdÍfLªIdentifierÍhÍq©undefinedLªIdentifierÍsÍy¦elmtIdK·ArrowFunctionExpressionÍ{Í„ÀÂÂÂO®BlockStatementÍÍ„X°ObjectExpressionÍ†ÍÄ“ÔrY™¤type¥start£end¦method©shorthand¨computed£key¥value¤kind¨PropertyÍˆÍ±ÂÂÂLªIdentifierÍˆÍŒ¤pageN§LiteralÍŽÍ±Ù!entry/src/main/ets/pages/Play.etsÙ#"entry/src/main/ets/pages/Play.ets"¤initY¨PropertyÍ³ÍºÂÂÂLªIdentifierÍ³Í·¤lineN§LiteralÍ¹Íº	¡9¤initY¨PropertyÍ¼ÍÂÂÂÂLªIdentifierÍ¼Í¿£colN§LiteralÍÁÍÂ¡3¤init£letP³ExpressionStatementÍØÍõQ®CallExpressionÍØÍôR°MemberExpressionÍØÍåLªIdentifierÍØÍÞ¦ViewV2LªIdentifierÍßÍå¦createÂÂ‘LªIdentifierÍæÍó­componentCallÂU³VariableDeclarationÍÍU‘V²VariableDeclaratorÍÍTLªIdentifierÍÍ¬paramsLambdaK·ArrowFunctionExpressionÍÍTÀÂÂÂO®BlockStatementÍ ÍT‘ÔrZ”¤type¥start£end¨argument¯ReturnStatementÍ7ÍAX°ObjectExpressionÍ>Í@£letP³ExpressionStatementÍgÍ•Ôr[–¤type¥start£end¨operator¤left¥right´AssignmentExpressionÍgÍ”¡=R°MemberExpressionÍgÍ…LªIdentifierÍgÍt­componentCallLªIdentifierÍuÍ…°paramsGenerator_ÂÂLªIdentifierÍˆÍ”¬paramsLambdaO®BlockStatementÍ·Í‘P³ExpressionStatementÍÊÍQ®CallExpressionÍÊÍR°MemberExpressionÍÊÍSµConditionalExpressionÍËÍáLªIdentifierÍËÍÑ¦parentLªIdentifierÍÔÍÚ¦parentT®ThisExpressionÍÝÍáLªIdentifierÍãÍ¾updateStateVarsOfChildByElmtIdÂÂ’LªIdentifierÍÍ¦elmtIdX°ObjectExpressionÍ
+ÍÂX°ObjectExpressionÍ*Í:‘Y¨PropertyÍ,Í8ÂÂÂLªIdentifierÍ,Í0¤nameN§LiteralÍ2Í8¤Play¦"Play"¤initÂÀ“Ôr\•¤type¥start£endªspecifiers¦source±ImportDeclarationÍÂÍõ‘Ôr]•¤type¥start£end¨imported¥local¯ImportSpecifierÍËÍÖLªIdentifierÍËÍÖ«GlobalMusicLªIdentifierÍËÍÖ«GlobalMusicN§LiteralÍÞÍô´../models/gloalMusic¶"../models/gloalMusic"\±ImportDeclarationÍ÷Í!‘]¯ImportSpecifierÍ ÍLªIdentifierÍ Í¬AppStorageV2LªIdentifierÍ Í¬AppStorageV2N§LiteralÍÍ ª@kit.ArkUI¬"@kit.ArkUI"\±ImportDeclarationÍ#Í\‘]¯ImportSpecifierÍ,Í9LªIdentifierÍ,Í9­playerManagerLªIdentifierÍ,Í9­playerManagerN§LiteralÍAÍ[¸../utils/AvPlayerManagerº"../utils/AvPlayerManager"
